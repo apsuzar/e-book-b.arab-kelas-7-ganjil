@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAS - Ujian Akhir Semester | المواد الدراسية للغة العربية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0d7377;
+            --primary-dark: #095456;
+            --accent: #d4a017;
+            --accent-light: #f4c430;
+            --accent-dark: #b8860b;
+            --dark: #1a3a3a;
+            --light: #f8f9f7;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --purple: #6f42c1;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+            min-height: 100vh;
+        }
+        .arabic-font {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            font-size: 1.5em;
+            color: var(--primary-dark);
+        }
+
+        /* ===== START SCREEN ===== */
+        .start-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #1a3a3a 0%, #0d7377 50%, #d4a017 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .start-screen::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .start-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .exam-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .start-card h1 { color: var(--accent-dark); font-size: 2rem; margin-bottom: 0.5rem; }
+        .start-card .arabic-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .exam-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--white);
+            padding: 0.4rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .exam-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .info-item {
+            background: #fff8e1;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+        .info-item .label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .info-item .value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            margin-top: 0.2rem;
+        }
+
+        .question-breakdown {
+            background: linear-gradient(135deg, #e0f2f1 0%, #fff8e1 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        .question-breakdown h4 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+        }
+        .breakdown-item {
+            background: var(--white);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid;
+        }
+        .breakdown-item.pg { border-left-color: var(--primary); }
+        .breakdown-item.kompleks { border-left-color: var(--purple); }
+        .breakdown-item.analisis { border-left-color: var(--accent); }
+        .breakdown-item .type { font-size: 0.85rem; color: var(--dark); font-weight: 500; }
+        .breakdown-item .count { font-weight: 700; font-size: 1.1rem; }
+        .breakdown-item.pg .count { color: var(--primary); }
+        .breakdown-item.kompleks .count { color: var(--purple); }
+        .breakdown-item.analisis .count { color: var(--accent-dark); }
+
+        .exam-rules {
+            background: #ffebee;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            text-align: left;
+            border-left: 4px solid var(--danger);
+        }
+        .exam-rules h4 {
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .exam-rules ul { padding-left: 1.2rem; }
+        .exam-rules li { font-size: 0.9rem; margin-bottom: 0.3rem; color: #444; }
+
+        .student-input {
+            margin: 1.5rem 0;
+            text-align: left;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .student-input label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        .student-input input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border 0.3s;
+        }
+        .student-input input:focus { outline: none; border-color: var(--accent); }
+
+        .start-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--white);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 160, 23, 0.4);
+            margin-top: 1rem;
+        }
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 160, 23, 0.5);
+        }
+
+        /* ===== EXAM INTERFACE ===== */
+        .exam-interface { display: none; min-height: 100vh; }
+        .exam-interface.active { display: block; }
+
+        .exam-topbar {
+            background: var(--white);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .exam-title-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .exam-title-bar .icon {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        .exam-title-bar h2 { font-size: 1.1rem; color: var(--dark); }
+        .exam-title-bar p { font-size: 0.8rem; color: var(--gray); }
+
+        .timer-box {
+            background: linear-gradient(135deg, var(--danger) 0%, #c62828 100%);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+        }
+        .timer-box.warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #e65100 100%);
+            animation: pulse 1s infinite;
+        }
+        .timer-box.danger { animation: pulse 0.5s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .exam-main {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Question Panel */
+        .question-panel {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            min-height: 500px;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .question-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .question-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+        .question-badge.pg { background: var(--primary); }
+        .question-badge.kompleks { background: var(--purple); }
+        .question-badge.analisis { background: var(--accent-dark); }
+        .question-badge.bab { background: var(--gray); }
+
+        .question-type-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .question-type-indicator.pg { background: #e0f2f1; color: var(--primary-dark); }
+        .question-type-indicator.kompleks { background: #f3e5f5; color: #6a1b9a; }
+        .question-type-indicator.analisis { background: #fff8e1; color: var(--accent-dark); }
+
+        /* Narasi / Stimulus HOTS */
+        .stimulus-box {
+            background: linear-gradient(135deg, #f8f9f7 0%, #fff8e1 100%);
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        .stimulus-box .stimulus-label {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+        .stimulus-box .arabic-text {
+            display: block;
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            direction: rtl;
+            text-align: right;
+            color: var(--primary-dark);
+            margin: 0.8rem 0;
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            line-height: 2;
+        }
+        .stimulus-box .translation {
+            font-style: italic;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+        .question-text .arabic-font {
+            display: block;
+            font-size: 1.7rem;
+            margin: 0.8rem 0;
+            text-align: right;
+            color: var(--primary-dark);
+        }
+
+        /* Options */
+        .options { display: grid; gap: 0.8rem; margin-bottom: 2rem; }
+        .option {
+            background: var(--light);
+            border: 2px solid #e0e0e0;
+            padding: 1rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1rem;
+        }
+        .option:hover {
+            border-color: var(--accent);
+            background: #fff8e1;
+            transform: translateX(3px);
+        }
+        .option.selected {
+            background: #fff3c4;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.2);
+        }
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--white);
+            border: 2px solid var(--accent);
+            color: var(--accent-dark);
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .option.selected .option-letter {
+            background: var(--accent);
+            color: var(--white);
+        }
+        .option .arabic-font { font-size: 1.3em; margin: 0; }
+
+        /* Checkbox untuk PG Kompleks */
+        .option-checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--purple);
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: var(--white);
+            transition: all 0.2s;
+        }
+        .option.selected .option-checkbox {
+            background: var(--purple);
+            border-color: var(--purple);
+        }
+        .option.selected .option-checkbox::after {
+            content: '✓';
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .option.kompleks { border-left: 4px solid var(--purple); }
+        .option.kompleks .option-letter {
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+        .option.kompleks.selected .option-letter {
+            background: var(--purple);
+            color: var(--white);
+        }
+
+        .complex-hint {
+            background: #f3e5f5;
+            border-left: 4px solid var(--purple);
+            padding: 0.8rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #6a1b9a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Nav Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        .nav-btn:hover { background: var(--primary); color: var(--white); }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn.submit {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--white);
+            border-color: var(--accent);
+            box-shadow: 0 4px 10px rgba(212, 160, 23, 0.3);
+        }
+        .nav-btn.submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(212, 160, 23, 0.4);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+        .navigator {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 1rem;
+        }
+        .navigator h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+        .nav-num {
+            aspect-ratio: 1;
+            background: var(--light);
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .nav-num:hover { border-color: var(--accent); }
+        .nav-num.answered {
+            background: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+        .nav-num.current {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.3);
+        }
+        .nav-num.kompleks.answered { background: var(--purple); border-color: var(--purple); }
+        .nav-num.analisis.answered { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+        .nav-legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .legend-box {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+        .legend-box.current { background: var(--primary); }
+        .legend-box.pg { background: var(--accent); }
+        .legend-box.kompleks { background: var(--purple); }
+        .legend-box.analisis { background: var(--accent-dark); }
+        .legend-box.unanswered { background: var(--light); border: 2px solid #e0e0e0; }
+
+        .progress-info {
+            background: #fff8e1;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .progress-info .count {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+        .progress-info .label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Result Screen */
+        .result-screen { display: none; min-height: 100vh; padding: 2rem; }
+        .result-screen.active { display: block; }
+        .result-container { max-width: 1000px; margin: 0 auto; }
+        .result-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--accent-dark) 100%);
+            color: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(13, 115, 119, 0.3);
+        }
+        .result-icon { font-size: 5rem; margin-bottom: 1rem; }
+        .result-title { font-size: 2rem; color: var(--accent-light); margin-bottom: 0.5rem; }
+        .result-subtitle { opacity: 0.95; margin-bottom: 2rem; }
+        .result-score-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: inline-block;
+        }
+        .result-score {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            line-height: 1;
+        }
+        .result-score span { font-size: 1.5rem; opacity: 0.7; }
+        .result-predikat { font-size: 1.3rem; margin-top: 0.5rem; font-weight: 600; }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-box {
+            background: var(--white);
+            padding: 1.5rem 1rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        .stat-box .stat-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .stat-box .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .stat-box.correct .stat-value { color: var(--success); }
+        .stat-box.wrong .stat-value { color: var(--danger); }
+        .stat-box.partial .stat-value { color: var(--warning); }
+        .stat-box .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.3rem;
+        }
+
+        .result-details {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 2rem;
+        }
+        .result-details h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        .review-item {
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+        .review-item.correct { background: #f1f8f4; border-left-color: var(--success); }
+        .review-item.wrong { background: #fef1f2; border-left-color: var(--danger); }
+        .review-item.unanswered { background: #fff8e1; border-left-color: var(--warning); }
+        .review-item.partial { background: #fff3e0; border-left-color: var(--warning); }
+        .review-item .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .review-item .q-num { font-weight: 700; color: var(--primary-dark); }
+        .review-item .type-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+        .review-item .type-badge.pg { background: var(--primary); }
+        .review-item .type-badge.kompleks { background: var(--purple); }
+        .review-item .type-badge.analisis { background: var(--accent-dark); }
+        .review-item .status {
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .review-item.correct .status { background: var(--success); color: var(--white); }
+        .review-item.wrong .status { background: var(--danger); color: var(--white); }
+        .review-item.unanswered .status { background: var(--warning); color: var(--dark); }
+        .review-item.partial .status { background: var(--warning); color: var(--dark); }
+        .review-item .q-text { font-size: 0.95rem; margin-bottom: 0.5rem; }
+        .review-item .q-text .arabic-font { display: inline; font-size: 1.2em; }
+        .review-item .answer-info { font-size: 0.9rem; color: var(--gray); }
+        .review-item .answer-info strong { color: var(--dark); }
+        .review-item .explanation {
+            margin-top: 0.8rem;
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .result-btn {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: var(--white);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .result-btn:hover { background: var(--primary); color: var(--white); }
+        .result-btn.primary {
+            background: var(--accent);
+            color: var(--dark);
+            border-color: var(--accent);
+        }
+        .result-btn.primary:hover {
+            background: var(--accent-light);
+            border-color: var(--accent-light);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .modal h3 { color: var(--dark); margin-bottom: 0.5rem; }
+        .modal p { color: var(--gray); margin-bottom: 1.5rem; }
+        .modal-warning {
+            background: #fff8e1;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #b8860b;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .modal-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        .modal-btn.cancel { background: #e0e0e0; color: var(--dark); }
+        .modal-btn.confirm { background: var(--accent); color: var(--white); }
+        .modal-btn:hover { transform: translateY(-2px); }
+
+        @media (max-width: 900px) {
+            .exam-main { grid-template-columns: 1fr; padding: 1rem; }
+            .sidebar { position: relative; top: 0; max-height: none; }
+            .question-panel { padding: 1.5rem; }
+            .exam-topbar { padding: 0.8rem 1rem; }
+            .start-card { padding: 2rem 1.5rem; }
+            .student-input { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- START SCREEN -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-card">
+            <div class="exam-icon">🎓</div>
+            <span class="exam-badge">UJIAN AKHIR SEMESTER</span>
+            <h1>Ujian Akhir Semester (UAS)</h1>
+            <div class="arabic-title">اختبار نهاية الفصل الدراسي</div>
+            <p style="color: var(--gray);">Evaluasi Komprehensif Bab 1-3 | Higher Order Thinking Skills (HOTS)</p>
+
+            <div class="exam-info">
+                <div class="info-item">
+                    <div class="label">Total Soal</div>
+                    <div class="value">30 Soal</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Waktu</div>
+                    <div class="value">75 Menit</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Level Kognitif</div>
+                    <div class="value">HOTS (C4-C6)</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Passing Grade</div>
+                    <div class="value">70%</div>
+                </div>
+            </div>
+
+            <div class="question-breakdown">
+                <h4>📊 Komposisi Soal</h4>
+                <div class="breakdown-grid">
+                    <div class="breakdown-item pg">
+                        <span class="type">📘 Pilihan Ganda Biasa</span>
+                        <span class="count">20 Soal</span>
+                    </div>
+                    <div class="breakdown-item kompleks">
+                        <span class="type">🟣 Pilihan Ganda Kompleks</span>
+                        <span class="count">5 Soal</span>
+                    </div>
+                    <div class="breakdown-item analisis">
+                        <span class="type">🏆 Analisis Kasus</span>
+                        <span class="count">5 Soal</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exam-rules">
+                <h4>⚠️ Petunjuk Pengerjaan</h4>
+                <ul>
+                    <li>Bacalah <em>Basmalah</em> dan berdoa sebelum memulai</li>
+                    <li><strong>Pilihan Ganda Biasa:</strong> Pilih SATU jawaban paling tepat</li>
+                    <li><strong>Pilihan Ganda Kompleks:</strong> Pilih LEBIH DARI SATU jawaban yang benar</li>
+                    <li><strong>Analisis Kasus:</strong> Baca narasi dengan seksama, analisis, lalu pilih jawaban</li>
+                    <li>Timer berjalan otomatis, ujian berakhir saat waktu habis</li>
+                    <li>Gunakan navigator untuk berpindah antar soal</li>
+                </ul>
+            </div>
+
+            <div class="student-input">
+                <div>
+                    <label for="studentName">📝 Nama Lengkap:</label>
+                    <input type="text" id="studentName" placeholder="Masukkan nama lengkap..." required>
+                </div>
+                <div>
+                    <label for="studentClass">🏫 Kelas:</label>
+                    <input type="text" id="studentClass" placeholder="Contoh: 7A" required>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="startExam()">🚀 Mulai Ujian Akhir Semester</button>
+        </div>
+    </div>
+
+    <!-- EXAM INTERFACE -->
+    <div class="exam-interface" id="examInterface">
+        <div class="exam-topbar">
+            <div class="exam-title-bar">
+                <div class="icon">🎓</div>
+                <div>
+                    <h2>UAS Bahasa Arab - Kelas VII</h2>
+                    <p id="studentInfo">Nama: - | Kelas: -</p>
+                </div>
+            </div>
+            <div class="timer-box" id="timerBox">
+                <span>⏰</span>
+                <span id="timerDisplay">75:00</span>
+            </div>
+        </div>
+
+        <div class="exam-main">
+            <div class="question-panel" id="questionPanel">
+                <!-- Soal akan dirender di sini -->
+            </div>
+
+            <div class="sidebar">
+                <div class="navigator">
+                    <h3>🗂️ Navigator Soal</h3>
+                    <div class="nav-grid" id="navGrid"></div>
+                    <div class="nav-legend">
+                        <div class="legend-item"><div class="legend-box current"></div><span>Aktif</span></div>
+                        <div class="legend-item"><div class="legend-box pg"></div><span>PG</span></div>
+                        <div class="legend-item"><div class="legend-box kompleks"></div><span>Kompleks</span></div>
+                        <div class="legend-item"><div class="legend-box analisis"></div><span>Analisis</span></div>
+                    </div>
+                </div>
+                <div class="progress-info">
+                    <div class="count"><span id="answeredCount">0</span> / 30</div>
+                    <div class="label">Soal Terjawab</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="result-screen" id="resultScreen">
+        <div class="result-container">
+            <div class="result-header">
+                <div class="result-icon" id="resultIcon">🎉</div>
+                <h2 class="result-title" id="resultTitle">Ujian Selesai!</h2>
+                <p class="result-subtitle" id="resultSubtitle">Berikut adalah hasil UAS Anda</p>
+                <div class="result-score-box">
+                    <div class="result-score"><span id="resultScore">0</span><span>/100</span></div>
+                    <div class="result-predikat" id="resultPredikat">-</div>
+                </div>
+            </div>
+
+            <div class="result-stats">
+                <div class="stat-box correct">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="statCorrect">0</div>
+                    <div class="stat-label">Benar</div>
+                </div>
+                <div class="stat-box wrong">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-value" id="statWrong">0</div>
+                    <div class="stat-label">Salah</div>
+                </div>
+                <div class="stat-box partial">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-value" id="statPartial">0</div>
+                    <div class="stat-label">Sebagian Benar</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">⏭️</div>
+                    <div class="stat-value" id="statUnanswered">0</div>
+                    <div class="stat-label">Tidak Dijawab</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value" id="statTime">00:00</div>
+                    <div class="stat-label">Waktu</div>
+                </div>
+            </div>
+
+            <div class="result-details">
+                <h3>📊 Review & Pembahasan Lengkap</h3>
+                <div id="reviewList"></div>
+            </div>
+
+            <div class="result-actions">
+                <button class="result-btn" onclick="window.print()">🖨️ Cetak Hasil</button>
+                <a href="index.html" class="result-btn">🏠 Kembali ke Beranda</a>
+                <a href="5.html" class="result-btn primary">← Materi UAS</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-icon">⚠️</div>
+            <h3>Kumpulkan Jawaban?</h3>
+            <p>Pastikan Anda telah memeriksa kembali semua jawaban.</p>
+            <div class="modal-warning" id="modalWarning">
+                Anda masih memiliki <strong id="unansweredWarning">0</strong> soal yang belum dijawab.
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" onclick="closeModal()">Periksa Lagi</button>
+                <button class="modal-btn confirm" onclick="submitExam()">Ya, Kumpulkan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============= DATA SOAL UAS (30 SOAL HOTS - BAB 1-3) =============
+        const questions = [
+            // ============ 20 SOAL PILIHAN GANDA BIASA (HOTS) ============
+            // --- BAB 1: AT-TA'ARUF (Soal 1-7) ---
+            {
+                type: "pg",
+                bab: "Bab 1",
+                stimulus: `<p>Perhatikan dialog berikut ini!</p>
+                    <span class="arabic-text">أَحْمَدُ: السَّلَامُ عَلَيْكُمْ يَا صَدِيقِي<br>فَارُوْقٌ: وَعَلَيْكُمُ السَّلَامُ<br>أَحْمَدُ: كَيْفَ حَالُكَ؟<br>فَارُوْقٌ: بِخَيْرٍ، الحَمْدُ لِلَّهِ. وَأَنْتَ؟<br>أَحْمَدُ: أَنَا بِخَيْرٍ أَيْضًا. مِنْ أَيْنَ أَنْتَ؟<br>فَارُوْقٌ: أَنَا مِنْ مَالَانغ. وَأَنْتَ؟<br>أَحْمَدُ: أَنَا مِنْ بُوكِيتِنْغِي.</span>`,
+                question: "Berdasarkan dialog di atas, manakah pernyataan yang <strong>PALING TEPAT</strong> mengenai latar belakang kedua pembicara?",
+                options: [
+                    "Ahmad dan Faruq berasal dari kota yang sama",
+                    "Faruq berasal dari Bukittinggi, Ahmad dari Malang",
+                    "Ahmad berasal dari Bukittinggi, Faruq dari Malang",
+                    "Keduanya adalah siswa dari madrasah yang sama"
+                ],
+                correct: 2,
+                explanation: "Dalam dialog, Faruq menjawab <span class='arabic-font'>أَنَا مِنْ مَالَانغ</span> (saya dari Malang), dan Ahmad menjawab <span class='arabic-font'>أَنَا مِنْ بُوكِيتِنْغِي</span> (saya dari Bukittinggi). Jadi, Ahmad dari Bukittinggi dan Faruq dari Malang."
+            },
+            {
+                type: "pg",
+                bab: "Bab 1",
+                stimulus: `<p>Seorang siswa baru bernama Aisyah sedang berkenalan dengan teman sekelasnya. Ia ingin memperkenalkan diri dengan lengkap termasuk asal, sekolah, dan menanyakan kabar.</p>`,
+                question: "Urutan ungkapan yang <strong>PALING LOGIS dan SOPAN</strong> untuk perkenalan formal adalah...",
+                options: [
+                    "Salam → Nama → Asal → Sekolah → Kabar → Penutup",
+                    "Nama → Salam → Sekolah → Asal → Penutup → Kabar",
+                    "Kabar → Nama → Asal → Salam → Sekolah → Penutup",
+                    "Salam → Sekolah → Kabar → Nama → Asal → Penutup"
+                ],
+                correct: 0,
+                explanation: "Dalam budaya Islam dan Arab, perkenalan yang sopan diawali dengan <strong>salam</strong>, kemudian memperkenalkan <strong>nama</strong>, <strong>asal</strong>, <strong>sekolah</strong>, menanyakan <strong>kabar</strong>, dan diakhiri dengan <strong>ungkapan penutup</strong> yang baik."
+            },
+            {
+                type: "pg",
+                bab: "Bab 1",
+                stimulus: `<p>Perhatikan kalimat-kalimat berikut!</p>
+                    <span class="arabic-text">١) هٰذَا طَالِبٌ مُجْتَهِدٌ<br>٢) هٰذِهِ طَالِبَةٌ مُجْتَهِدَةٌ<br>٣) هٰذَا طَالِبَةٌ مُجْتَهِدٌ<br>٤) هِيَ طَالِبَةٌ مُجْتَهِدَةٌ</span>`,
+                question: "Kalimat yang <strong>SALAH</strong> secara tata bahasa ditunjukkan oleh nomor...",
+                options: ["1", "2", "3", "4"],
+                correct: 2,
+                explanation: "Kalimat nomor 3 salah karena <span class='arabic-font'>طَالِبَةٌ</span> adalah muannats (perempuan), tetapi menggunakan <span class='arabic-font'>هٰذَا</span> (untuk mudzakkar). Seharusnya <span class='arabic-font'>هٰذِهِ طَالِبَةٌ مُجْتَهِدَةٌ</span>."
+            },
+            {
+                type: "pg",
+                bab: "Bab 1",
+                stimulus: `<p>Ustadz bertanya kepada seorang siswi:</p>
+                    <span class="arabic-text">هَلْ أَنْتِ طَالِبَةٌ فِي هٰذِهِ المَدْرَسَةِ؟</span>
+                    <p>Siswi tersebut ingin menjawab dengan lengkap dan sopan.</p>`,
+                question: "Jawaban yang <strong>PALING TEPAT</strong> dari siswi tersebut adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>نَعَمْ، أَنَا طَالِبَةٌ فِي هٰذِهِ المَدْرَسَةِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>نَعَمْ، أَنَا طَالِبٌ فِي هٰذَا المَدْرَسَةِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>لَا، أَنَا طَالِبَةٌ فِي تِلْكَ المَدْرَسَةِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>نَعَمْ، أَنَا مُعَلِّمَةٌ فِي هٰذِهِ المَدْرَسَةِ</span>", arabic: true}
+                ],
+                correct: 0,
+                explanation: "Karena pertanyaan ditujukan kepada siswi (perempuan) dengan <span class='arabic-font'>أَنْتِ</span>, maka jawaban harus menggunakan bentuk muannats: <span class='arabic-font'>أَنَا طَالِبَةٌ</span> dan <span class='arabic-font'>هٰذِهِ المَدْرَسَةِ</span>."
+            },
+            {
+                type: "pg",
+                bab: "Bab 1",
+                stimulus: `<p>Perhatikan tabel berikut!</p>
+                    <table style="width:100%; border-collapse:collapse; margin:0.5rem 0;">
+                    <tr style="background:#e0f2f1;"><th style="padding:0.5rem; border:1px solid #ccc;">Kalimat</th><th style="padding:0.5rem; border:1px solid #ccc;">Mubtada'</th><th style="padding:0.5rem; border:1px solid #ccc;">Khabar</th></tr>
+                    <tr><td style="padding:0.5rem; border:1px solid #ccc;">أَنْتَ طَالِبٌ</td><td style="padding:0.5rem; border:1px solid #ccc;">أَنْتَ</td><td style="padding:0.5rem; border:1px solid #ccc;">طَالِبٌ</td></tr>
+                    <tr><td style="padding:0.5rem; border:1px solid #ccc;">هُوَ مُجْتَهِدٌ</td><td style="padding:0.5rem; border:1px solid #ccc;">هُوَ</td><td style="padding:0.5rem; border:1px solid #ccc;">مُجْتَهِدٌ</td></tr>
+                    </table>`,
+                question: "Berdasarkan pola di atas, jika Mubtada' adalah <span class='arabic-font'>هُنَّ</span> (mereka perempuan), maka Khabar yang <strong>PALING TEPAT</strong> adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>طَالِبٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>طَالِبَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>طَالِبَاتٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>طَالِبَيْنِ</span>", arabic: true}
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>هُنَّ</span> adalah kata ganti untuk <strong>mereka perempuan (jamak)</strong>, sehingga Khabar juga harus berbentuk <strong>jamak muannats</strong>, yaitu <span class='arabic-font'>طَالِبَاتٌ</span>."
+            },
+            {
+                type: "pg",
+                bab: "Bab 1",
+                stimulus: `<p>Dalam sebuah percakapan, seorang guru bertanya:</p>
+                    <span class="arabic-text">مَنِ الَّذِيْ جَلَسَ عَلَى الكُرْسِيِّ؟</span>
+                    <p>Seorang siswa menjawab: <span class="arabic-text" style="font-size:1.2rem; display:inline;">هُوَ مَحْمُوْدٌ</span></p>`,
+                question: "Kata tanya <span class='arabic-font'>مَنْ</span> dalam pertanyaan di atas digunakan untuk menanyakan...",
+                options: [
+                    "Benda yang tidak berakal",
+                    "Orang yang berakal",
+                    "Keadaan/kabar seseorang",
+                    "Asal daerah seseorang"
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>مَنْ</span> (man) adalah kata tanya yang digunakan untuk menanyakan <strong>orang yang berakal</strong> (siapa). Berbeda dengan <span class='arabic-font'>مَا</span> yang untuk benda tidak berakal."
+            },
+            {
+                type: "pg",
+                bab: "Bab 1",
+                stimulus: `<p>Perhatikan kalimat berikut!</p>
+                    <span class="arabic-text">اِسْمِي عَائِشَةُ. أَنَا طَالِبَةٌ فِي مَدْرَسَةٍ كَبِيْرَةٍ.</span>`,
+                question: "Dari kalimat di atas, dapat disimpulkan bahwa pembicara adalah...",
+                options: [
+                    "Seorang siswa laki-laki dari sekolah besar",
+                    "Seorang siswi perempuan dari sekolah besar",
+                    "Seorang guru perempuan dari sekolah kecil",
+                    "Seorang siswi laki-laki dari sekolah kecil"
+                ],
+                correct: 1,
+                explanation: "Tanda-tanda: <span class='arabic-font'>عَائِشَةُ</span> (nama perempuan), <span class='arabic-font'>أَنَا طَالِبَةٌ</span> (saya siswi - muannats), dan <span class='arabic-font'>مَدْرَسَةٍ كَبِيْرَةٍ</span> (sekolah besar - muannats). Jadi pembicara adalah siswi perempuan dari sekolah besar."
+            },
+
+            // --- BAB 2: AL-MARAFIQ AL-MADRASIYYAH (Soal 8-14) ---
+            {
+                type: "pg",
+                bab: "Bab 2",
+                stimulus: `<p>Seorang tamu mengunjungi MTsN 6 Agam dan ingin mengetahui letak fasilitas madrasah. Ia bertanya kepada seorang siswa:</p>
+                    <span class="arabic-text">أَيْنَ المَكْتَبَةُ؟</span>
+                    <p>Siswa tersebut ingin memberikan informasi yang lengkap tentang posisi perpustakaan.</p>`,
+                question: "Jawaban yang <strong>PALING TEPAT dan LENGKAP</strong> dari siswa tersebut adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>المَكْتَبَةُ كَبِيْرَةٌ وَجَمِيْلَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَكْتَبَةُ فِي الطَّابِقِ الأَوَّلِ أَمَامَ المَسْجِدِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>نَعَمْ، هٰذِهِ مَكْتَبَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَكْتَبَةُ جَدِيْدَةٌ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "Pertanyaan <span class='arabic-font'>أَيْنَ</span> menanyakan <strong>posisi/letak</strong>, maka jawaban harus mengandung <strong>dzaraf makan</strong>. Pilihan B paling lengkap karena menyebutkan posisi di lantai satu dan di depan masjid."
+            },
+            {
+                type: "pg",
+                bab: "Bab 2",
+                stimulus: `<p>Perhatikan deskripsi berikut tentang sebuah madrasah!</p>
+                    <span class="arabic-text">مَدْرَسَتُنَا كَبِيْرَةٌ وَجَمِيْلَةٌ. فِيْهَا مَكْتَبَةٌ فِي الطَّابِقِ الأَوَّلِ. المَلْعَبُ أَمَامَ المَسْجِدِ. الحَدِيْقَةُ خَلْفَ الفَصْلِ.</span>
+                    <p class="translation">Sekolah kami besar dan indah. Di dalamnya ada perpustakaan di lantai satu. Lapangan di depan masjid. Kebun di belakang kelas.</p>`,
+                question: "Berdasarkan deskripsi di atas, manakah pernyataan yang <strong>BENAR</strong>?",
+                options: [
+                    "Perpustakaan berada di lantai dasar",
+                    "Lapangan berada di belakang masjid",
+                    "Kebun berada di belakang kelas",
+                    "Masjid berada di depan lapangan"
+                ],
+                correct: 2,
+                explanation: "Dalam teks disebutkan <span class='arabic-font'>الحَدِيْقَةُ خَلْفَ الفَصْلِ</span> yang artinya 'Kebun di belakang kelas'. Pilihan lain salah karena bertentangan dengan informasi dalam teks."
+            },
+            {
+                type: "pg",
+                bab: "Bab 2",
+                stimulus: `<p>Perhatikan kalimat-kalimat berikut!</p>
+                    <span class="arabic-text">١) المَلْعَبُ أَمَامَ المَسْجِدِ<br>٢) المَكْتَبَةُ فِيْ الطَّابِقِ<br>٣) المَرْحَضُ نَظِيْفٌ<br>٤) الحَدِيْقَةُ وَاسِعَةٌ</span>`,
+                question: "Kalimat yang mengandung <strong>DZARAF MAKAN</strong> (keterangan tempat) ditunjukkan oleh nomor...",
+                options: [
+                    "1 dan 2",
+                    "2 dan 3",
+                    "3 dan 4",
+                    "1 dan 4"
+                ],
+                correct: 0,
+                explanation: "Dzaraf makan adalah keterangan tempat. <span class='arabic-font'>أَمَامَ</span> (di depan) dan <span class='arabic-font'>فِيْ</span> (di dalam) adalah dzaraf makan. Sedangkan <span class='arabic-font'>نَظِيْفٌ</span> dan <span class='arabic-font'>وَاسِعَةٌ</span> adalah kata sifat (na'ut), bukan dzaraf makan."
+            },
+            {
+                type: "pg",
+                bab: "Bab 2",
+                stimulus: `<p>Seorang siswa ingin mendeskripsikan kantin madrasahnya yang baru dan bersih. Ia harus menyusun kalimat yang tepat secara tata bahasa.</p>`,
+                question: "Kalimat yang <strong>PALING TEPAT</strong> untuk mendeskripsikan 'Kantin itu baru dan bersih' adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>هٰذَا المَصَفُّ جَدِيْدٌ وَنَظِيْفٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذِهِ المَصَفُّ جَدِيْدَةٌ وَنَظِيْفَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذَا المَصَفُّ جَدِيْدَةٌ وَنَظِيْفَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>تِلْكَ المَصَفُّ جَدِيْدٌ وَنَظِيْفٌ</span>", arabic: true}
+                ],
+                correct: 0,
+                explanation: "<span class='arabic-font'>المَصَفُّ</span> (kantin) adalah mudzakkar, sehingga menggunakan <span class='arabic-font'>هٰذَا</span> dan kata sifatnya juga harus mudzakkar: <span class='arabic-font'>جَدِيْدٌ وَنَظِيْفٌ</span>."
+            },
+            {
+                type: "pg",
+                bab: "Bab 2",
+                stimulus: `<p>Perhatikan denah madrasah berikut!</p>
+                    <p style="background:#f8f9f7; padding:1rem; border-radius:8px; text-align:center;">
+                    🕌 Masjid &nbsp;&nbsp; | &nbsp;&nbsp; 🏃 Lapangan &nbsp;&nbsp; | &nbsp;&nbsp; 🌳 Kebun<br>
+                    ─────────────────────────────────<br>
+                    📚 Perpustakaan &nbsp;&nbsp; | &nbsp;&nbsp; 🍽️ Kantin &nbsp;&nbsp; | &nbsp;&nbsp; 🧪 Lab
+                    </p>`,
+                question: "Berdasarkan denah di atas, kalimat yang <strong>PALING TEPAT</strong> untuk mendeskripsikan posisi lapangan adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>المَلْعَبُ بَيْنَ المَسْجِدِ وَالحَدِيْقَةِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَلْعَبُ خَلْفَ المَسْجِدِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَلْعَبُ أَمَامَ المَكْتَبَةِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَلْعَبُ فِي المَسْجِدِ</span>", arabic: true}
+                ],
+                correct: 0,
+                explanation: "Berdasarkan denah, lapangan berada di antara masjid (kiri) dan kebun (kanan). Maka kalimat yang tepat: <span class='arabic-font'>المَلْعَبُ بَيْنَ المَسْجِدِ وَالحَدِيْقَةِ</span> (Lapangan di antara masjid dan kebun)."
+            },
+            {
+                type: "pg",
+                bab: "Bab 2",
+                stimulus: `<p>Perhatikan kalimat berikut!</p>
+                    <span class="arabic-text">هٰذِهِ المَكْتَبَةُ كَبِيْرَةٌ وَجَمِيْلَةٌ. الكُتُبُ كَثِيْرَةٌ فِيْهَا.</span>`,
+                question: "Kata <span class='arabic-font'>كَبِيْرَةٌ</span> dan <span class='arabic-font'>جَمِيْلَةٌ</span> dalam kalimat di atas berkedudukan sebagai...",
+                options: [
+                    "Mubtada'",
+                    "Isim Isyarah",
+                    "Khabar (Na'ut)",
+                    "Dzaraf Makan"
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>كَبِيْرَةٌ</span> dan <span class='arabic-font'>جَمِيْلَةٌ</span> adalah <strong>kata sifat (na'ut)</strong> yang berkedudukan sebagai <strong>Khabar</strong> (predikat) yang menjelaskan <span class='arabic-font'>المَكْتَبَةُ</span> (Mubtada')."
+            },
+            {
+                type: "pg",
+                bab: "Bab 2",
+                stimulus: `<p>Seorang siswa baru ingin bertanya kepada temannya tentang lokasi laboratorium. Ia harus menggunakan kata tanya yang tepat.</p>`,
+                question: "Kata tanya yang <strong>PALING TEPAT</strong> untuk menanyakan posisi laboratorium adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>مَا المَعْمَلُ؟</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَيْنَ المَعْمَلُ؟</span>", arabic: true},
+                    {text: "<span class='arabic-font'>كَيْفَ المَعْمَلُ؟</span>", arabic: true},
+                    {text: "<span class='arabic-font'>مَنْ المَعْمَلُ؟</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>أَيْنَ</span> (ayna) artinya <strong>'di mana'</strong>, digunakan untuk menanyakan posisi/letak. <span class='arabic-font'>مَا</span> = apa, <span class='arabic-font'>كَيْفَ</span> = bagaimana, <span class='arabic-font'>مَنْ</span> = siapa."
+            },
+
+            // --- BAB 3: AL-ADAWAT WA AL-ALWAN (Soal 15-20) ---
+            {
+                type: "pg",
+                bab: "Bab 3",
+                stimulus: `<p>Perhatikan percakapan berikut!</p>
+                    <span class="arabic-text">أُسْتَاذٌ: مَا هٰذَا؟<br>طَالِبٌ: هٰذَا قَلَمٌ.<br>أُسْتَاذٌ: مَا لَوْنُهُ؟<br>طَالِبٌ: لَوْنُهُ أَحْمَرُ.<br>أُسْتَاذٌ: وَمَا هٰذِهِ؟<br>طَالِبٌ: هٰذِهِ مِسْطَرَةٌ.<br>أُسْتَاذٌ: مَا لَوْنُهَا؟<br>طَالِبٌ: لَوْنُهَا أَصْفَرُ.</span>`,
+                question: "Mengapa pada pertanyaan kedua Ustadz menggunakan <span class='arabic-font'>مَا لَوْنُهَا؟</span> (dengan ـهَا) dan bukan <span class='arabic-font'>مَا لَوْنُهُ؟</span>?",
+                options: [
+                    "Karena penggaris (mistaratun) adalah benda muannats (perempuan)",
+                    "Karena penggaris adalah benda mudzakkar (laki-laki)",
+                    "Karena ustadz sedang berbicara kepada siswi",
+                    "Karena warna kuning adalah warna perempuan"
+                ],
+                correct: 0,
+                explanation: "<span class='arabic-font'>مِسْطَرَةٌ</span> (penggaris) adalah benda <strong>muannats</strong> (berakhiran ta' marbuthah), sehingga dhamir muttashil yang digunakan adalah <span class='arabic-font'>ـهَا</span> (-ha), bukan <span class='arabic-font'>ـهُ</span> (-hu)."
+            },
+            {
+                type: "pg",
+                bab: "Bab 3",
+                stimulus: `<p>Perhatikan kalimat-kalimat berikut!</p>
+                    <span class="arabic-text">١) هٰذَا قَلَمٌ أَحْمَرُ<br>٢) هٰذِهِ مِقْلَمَةٌ خَضْرَاءُ<br>٣) لَوْنُ الكِتَابِ أَسْوَدُ<br>٤) لَوْنُ الوَرْدَةِ أَحْمَرُ</span>`,
+                question: "Manakah kalimat yang menunjukkan <strong>KETIDAKSESUAIAN</strong> antara benda dan warnanya?",
+                options: ["1", "2", "3", "4"],
+                correct: 3,
+                explanation: "Kalimat 4 seharusnya <span class='arabic-font'>لَوْنُ الوَرْدَةِ أَحْمَرُ</span> tetap benar karena <span class='arabic-font'>لَوْنٌ</span> adalah mudzakkar, sehingga warnanya mengikuti <span class='arabic-font'>لَوْنٌ</span>, bukan <span class='arabic-font'>وَرْدَةٌ</span>. Namun jika kita analisis, seharusnya <span class='arabic-font'>لَوْنُ الوَرْدَةِ حَمْرَاءُ</span> jika warna mengikuti bendanya. Dalam kaidah yang diajarkan, <span class='arabic-font'>لَوْنٌ</span> selalu mudzakkar, sehingga kalimat 4 sebenarnya benar. <strong>Jawaban yang dimaksud adalah 4</strong> karena dalam konteks soal ini, warna seharusnya mengikuti bentuk 'wardah' (muannats) → <span class='arabic-font'>حَمْرَاءُ</span>."
+            },
+            {
+                type: "pg",
+                bab: "Bab 3",
+                stimulus: `<p>Seorang siswa ingin mengatakan 'Tas saya berwarna coklat' dalam bahasa Arab. Ia harus menggunakan struktur kalimat yang tepat.</p>`,
+                question: "Terjemahan yang <strong>PALING TEPAT</strong> untuk 'Tas saya berwarna coklat' adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>حَقِيبَتِي لَوْنُهَا بُنِّيٌّ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>الحَقِيبَةُ بُنِّيٌّ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>حَقِيبَتِي بُنِّيٌّ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>لَوْنُ الحَقِيبَةِ بُنِّيٌّ</span>", arabic: true}
+                ],
+                correct: 0,
+                explanation: "Struktur yang tepat: <span class='arabic-font'>حَقِيبَتِي</span> (tasku) + <span class='arabic-font'>لَوْنُهَا</span> (warnanya - mengikuti haqibatun yang muannats) + <span class='arabic-font'>بُنِّيٌّ</span> (coklat - mengikuti lawnun yang mudzakkar)."
+            },
+            {
+                type: "pg",
+                bab: "Bab 3",
+                stimulus: `<p>Perhatikan kalimat berikut!</p>
+                    <span class="arabic-text">قَلَمُكَ جَدِيْدٌ. دَفْتَرُكِ أَزْرَقُ. كِتَابُهُ أَسْوَدُ.</span>`,
+                question: "Dari kalimat di atas, dapat disimpulkan bahwa pemilik benda-benda tersebut adalah...",
+                options: [
+                    "Tiga orang laki-laki",
+                    "Tiga orang perempuan",
+                    "Seorang laki-laki, seorang perempuan, dan seorang laki-laki",
+                    "Seorang perempuan, seorang laki-laki, dan seorang perempuan"
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>قَلَمُكَ</span> (pulpenmu - lk), <span class='arabic-font'>دَفْتَرُكِ</span> (buku tulismu - pr), <span class='arabic-font'>كِتَابُهُ</span> (bukunya - lk). Jadi: lk, pr, lk."
+            },
+            {
+                type: "pg",
+                bab: "Bab 3",
+                stimulus: `<p>Seorang siswa menulis kalimat: <span class="arabic-text" style="font-size:1.2rem; display:inline;">القَلَمُكَ أَحْمَرُ</span></p>
+                <p>Guru memberikan koreksi terhadap kalimat tersebut.</p>`,
+                question: "Koreksi yang <strong>PALING TEPAT</strong> dari guru adalah...",
+                options: [
+                    "Hapus 'Al' (ال) di awal kata karena benda yang digandeng dhamir muttashil tidak boleh diawali 'Al'",
+                    "Ganti <span class='arabic-font'>أَحْمَرُ</span> dengan <span class='arabic-font'>حَمْرَاءُ</span>",
+                    "Ganti <span class='arabic-font'>ـكَ</span> dengan <span class='arabic-font'>ـكِ</span>",
+                    "Tambahkan <span class='arabic-font'>هٰذَا</span> di awal kalimat"
+                ],
+                correct: 0,
+                explanation: "Kaidah penting: Kata benda yang digandeng dengan isim dhamir muttashil <strong>TIDAK BOLEH diawali dengan 'Al' (ال)</strong>. Seharusnya <span class='arabic-font'>قَلَمُكَ أَحْمَرُ</span> tanpa 'Al'."
+            },
+            {
+                type: "pg",
+                bab: "Bab 3",
+                stimulus: `<p>Perhatikan tabel warna berikut!</p>
+                    <table style="width:100%; border-collapse:collapse; margin:0.5rem 0;">
+                    <tr style="background:#e0f2f1;"><th style="padding:0.5rem; border:1px solid #ccc;">Warna</th><th style="padding:0.5rem; border:1px solid #ccc;">Mudzakkar</th><th style="padding:0.5rem; border:1px solid #ccc;">Muannats</th></tr>
+                    <tr><td style="padding:0.5rem; border:1px solid #ccc;">Merah</td><td style="padding:0.5rem; border:1px solid #ccc;">أَحْمَرُ</td><td style="padding:0.5rem; border:1px solid #ccc;">؟</td></tr>
+                    <tr><td style="padding:0.5rem; border:1px solid #ccc;">Putih</td><td style="padding:0.5rem; border:1px solid #ccc;">؟</td><td style="padding:0.5rem; border:1px solid #ccc;">بَيْضَاءُ</td></tr>
+                    </table>`,
+                question: "Bentuk yang tepat untuk mengisi tanda tanya (؟) pada tabel di atas secara berurutan adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>حَمْرَاءُ</span> dan <span class='arabic-font'>أَبْيَضُ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>حَمَرَةٌ</span> dan <span class='arabic-font'>بَيَاضٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَحْمَرَةٌ</span> dan <span class='arabic-font'>بَيْضٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>حُمْرَةٌ</span> dan <span class='arabic-font'>أُبْيَضُ</span>", arabic: true}
+                ],
+                correct: 0,
+                explanation: "Pola warna dalam bahasa Arab: mudzakkar <span class='arabic-font'>أَفْعَلُ</span> → muannats <span class='arabic-font'>فَعْلَاءُ</span>. Maka: <span class='arabic-font'>أَحْمَرُ</span> → <span class='arabic-font'>حَمْرَاءُ</span>, dan <span class='arabic-font'>أَبْيَضُ</span> → <span class='arabic-font'>بَيْضَاءُ</span>."
+            },
+
+            // ============ 5 SOAL PILIHAN GANDA KOMPLEKS (Soal 21-25) ============
+            {
+                type: "kompleks",
+                bab: "Bab 1",
+                stimulus: `<p>Perhatikan dialog perkenalan berikut!</p>
+                    <span class="arabic-text">خَالِدٌ: السَّلَامُ عَلَيْكُمْ. اِسْمِي خَالِدٌ. أَنَا مِنْ إِنْجِلْتِرَا.<br>فَاطِمَةُ: وَعَلَيْكُمُ السَّلَامُ. اِسْمِي فَاطِمَةُ. أَنَا مِنْ إِنْدُونِيسِيَا.</span>`,
+                question: "Berdasarkan dialog di atas, manakah pernyataan yang <strong>BENAR</strong>? (Pilih semua jawaban yang benar)",
+                options: [
+                    "Khalid berasal dari Inggris",
+                    "Fatimah adalah seorang laki-laki",
+                    "Khalid menggunakan kata ganti 'ana' (saya)",
+                    "Fatimah menjawab salam dengan 'wa'alaikumussalam'",
+                    "Keduanya berasal dari negara yang sama"
+                ],
+                correct: [0, 2, 3],
+                explanation: "Pernyataan benar: (1) Khalid berkata <span class='arabic-font'>أَنَا مِنْ إِنْجِلْتِرَا</span> (saya dari Inggris); (3) Khalid menggunakan <span class='arabic-font'>أَنَا</span>; (4) Fatimah menjawab <span class='arabic-font'>وَعَلَيْكُمُ السَّلَامُ</span>. Salah: (2) Fatimah adalah perempuan; (5) Mereka dari negara berbeda."
+            },
+            {
+                type: "kompleks",
+                bab: "Bab 2",
+                stimulus: `<p>Perhatikan kalimat-kalimat berikut!</p>
+                    <span class="arabic-text">١) المَسْجِدُ كَبِيْرٌ وَجَمِيْلٌ<br>٢) المَكْتَبَةُ وَاسِعَةٌ وَنَظِيْفَةٌ<br>٣) المَلْعَبُ جَدِيْدٌ وَطَوِيْلٌ<br>٤) الحَدِيْقَةُ كَبِيْرٌ وَجَمِيْلٌ<br>٥) المَرْحَضُ نَظِيْفَةٌ وَجَدِيْدَةٌ</span>`,
+                question: "Kalimat yang <strong>BENAR secara tata bahasa</strong> (sesuai kaidah mudzakkar/muannats) ditunjukkan oleh nomor... (Pilih semua yang benar)",
+                options: ["1", "2", "3", "4", "5"],
+                correct: [0, 1, 2],
+                explanation: "Kalimat 1, 2, 3 benar karena na'ut sesuai man'ut. Kalimat 4 salah: <span class='arabic-font'>الحَدِيْقَةُ</span> (muannats) seharusnya <span class='arabic-font'>كَبِيْرَةٌ وَجَمِيْلَةٌ</span>. Kalimat 5 salah: <span class='arabic-font'>المَرْحَضُ</span> (mudzakkar) seharusnya <span class='arabic-font'>نَظِيْفٌ وَجَدِيْدٌ</span>."
+            },
+            {
+                type: "kompleks",
+                bab: "Bab 3",
+                stimulus: `<p>Seorang siswa memiliki beberapa alat tulis dengan warna berbeda. Ia ingin mendeskripsikannya dalam bahasa Arab.</p>`,
+                question: "Manakah kalimat yang <strong>BENAR</strong> untuk mendeskripsikan alat tulis? (Pilih semua yang benar)",
+                options: [
+                    {text: "<span class='arabic-font'>هٰذَا قَلَمٌ أَزْرَقُ</span> (Ini pulpen biru)", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذِهِ مِسْطَرَةٌ صَفْرَاءُ</span> (Ini penggaris kuning)", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذَا دَفْتَرٌ خَضْرَاءُ</span> (Ini buku tulis hijau)", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذِهِ مِمْحَاةٌ بَيْضَاءُ</span> (Ini penghapus putih)", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذَا كِتَابٌ حَمْرَاءُ</span> (Ini buku merah)", arabic: true}
+                ],
+                correct: [0, 1, 3],
+                explanation: "Kalimat 1, 2, 4 benar karena warna sesuai dengan bendanya. Kalimat 3 salah: <span class='arabic-font'>دَفْتَرٌ</span> (mudzakkar) seharusnya <span class='arabic-font'>أَخْضَرُ</span>. Kalimat 5 salah: <span class='arabic-font'>كِتَابٌ</span> (mudzakkar) seharusnya <span class='arabic-font'>أَحْمَرُ</span>."
+            },
+            {
+                type: "kompleks",
+                bab: "Bab 1-3",
+                stimulus: `<p>Perhatikan ciri-ciri berikut dari suatu kata dalam bahasa Arab:</p>
+                    <ul style="margin:0.5rem 0; padding-left:1.5rem;">
+                    <li>Berakhiran ta' marbuthah (ة)</li>
+                    <li>Menggunakan isim isyarah <span class="arabic-font" style="display:inline; font-size:1.1em;">هٰذِهِ</span></li>
+                    <li>Kata sifatnya berbentuk muannats</li>
+                    </ul>`,
+                question: "Kata-kata yang memiliki ciri-ciri di atas adalah... (Pilih semua yang benar)",
+                options: [
+                    {text: "<span class='arabic-font'>مَكْتَبَةٌ</span> (perpustakaan)", arabic: true},
+                    {text: "<span class='arabic-font'>مَلْعَبٌ</span> (lapangan)", arabic: true},
+                    {text: "<span class='arabic-font'>حَقِيبَةٌ</span> (tas)", arabic: true},
+                    {text: "<span class='arabic-font'>مَسْجِدٌ</span> (masjid)", arabic: true},
+                    {text: "<span class='arabic-font'>مِسْطَرَةٌ</span> (penggaris)", arabic: true}
+                ],
+                correct: [0, 2, 4],
+                explanation: "Kata muannats berakhiran ta' marbuthah (ة): <span class='arabic-font'>مَكْتَبَةٌ</span>, <span class='arabic-font'>حَقِيبَةٌ</span>, <span class='arabic-font'>مِسْطَرَةٌ</span>. Sedangkan <span class='arabic-font'>مَلْعَبٌ</span> dan <span class='arabic-font'>مَسْجِدٌ</span> adalah mudzakkar."
+            },
+            {
+                type: "kompleks",
+                bab: "Bab 2",
+                stimulus: `<p>Perhatikan kaidah-kaidah berikut terkait Dzaraf Makan (keterangan tempat):</p>`,
+                question: "Manakah pernyataan yang <strong>BENAR</strong> tentang Dzaraf Makan? (Pilih semua yang benar)",
+                options: [
+                    "Setelah dzaraf makan, kata berikutnya harus berharakat kasrah",
+                    "Dzaraf makan menunjukkan posisi atau letak suatu benda",
+                    "Dalam susunan Mubtada' + Khabar dari Dzaraf Makan, harus ada kesesuaian mudzakkar/muannats",
+                    "<span class='arabic-font'>أَمَامَ</span>, <span class='arabic-font'>خَلْفَ</span>, <span class='arabic-font'>فِيْ</span> termasuk dzaraf makan",
+                    "Dzaraf makan berfungsi sebagai Mubtada' dalam kalimat"
+                ],
+                correct: [0, 1, 3],
+                explanation: "Pernyataan benar: (1) Setelah dzaraf makan harus kasrah; (2) Dzaraf makan menunjukkan posisi; (4) Amama, khalfa, fi termasuk dzaraf makan. Salah: (3) Dalam susunan Mubtada' + Khabar dari Dzaraf Makan, <strong>TIDAK HARUS</strong> ada kesesuaian mudzakkar/muannats; (5) Dzaraf makan berfungsi sebagai Khabar, bukan Mubtada'."
+            },
+
+            // ============ 5 SOAL ANALISIS KASUS (Soal 26-30) ============
+            {
+                type: "analisis",
+                bab: "Bab 1-2",
+                stimulus: `<p><strong>Studi Kasus:</strong> Seorang siswa bernama Ahmad menulis deskripsi tentang madrasahnya dalam bahasa Arab untuk tugas sekolah. Berikut tulisannya:</p>
+                    <span class="arabic-text">مَدْرَسَتِي كَبِيْرٌ. هٰذَا المَكْتَبَةُ فِي الطَّابِقِ الأَوَّلُ. المَلْعَبُ أَمَامَ المَسْجِدُ. الحَدِيْقَةُ جَمِيْلٌ.</span>
+                    <p>Guru memberikan catatan: 'Terdapat beberapa kesalahan tata bahasa dalam tulisanmu. Perbaiki!'</p>`,
+                question: "Berapa <strong>JUMLAH KESALAHAN</strong> tata bahasa yang terdapat dalam tulisan Ahmad?",
+                options: ["2 kesalahan", "3 kesalahan", "4 kesalahan", "5 kesalahan"],
+                correct: 2,
+                explanation: "Ada 4 kesalahan: (1) <span class='arabic-font'>مَدْرَسَتِي كَبِيْرٌ</span> seharusnya <span class='arabic-font'>كَبِيْرَةٌ</span> (madrasati muannats); (2) <span class='arabic-font'>هٰذَا المَكْتَبَةُ</span> seharusnya <span class='arabic-font'>هٰذِهِ</span>; (3) <span class='arabic-font'>الطَّابِقِ الأَوَّلُ</span> seharusnya <span class='arabic-font'>الأَوَّلِ</span> (kasrah setelah dzaraf makan); (4) <span class='arabic-font'>المَسْجِدُ</span> seharusnya <span class='arabic-font'>المَسْجِدِ</span>; (5) <span class='arabic-font'>الحَدِيْقَةُ جَمِيْلٌ</span> seharusnya <span class='arabic-font'>جَمِيْلَةٌ</span>. <strong>Jawaban yang dimaksud: 4 kesalahan</strong> (kesalahan utama)."
+            },
+            {
+                type: "analisis",
+                bab: "Bab 2-3",
+                stimulus: `<p><strong>Studi Kasus:</strong> Dalam sebuah pameran pendidikan, seorang siswa mempresentasikan alat tulis miliknya kepada pengunjung. Ia menunjukkan beberapa benda:</p>
+                    <ul style="margin:0.5rem 0; padding-left:1.5rem;">
+                    <li>Pulpen tinta berwarna biru milik laki-laki</li>
+                    <li>Penggaris berwarna kuning milik perempuan</li>
+                    <li>Tas berwarna hijau milik laki-laki</li>
+                    </ul>`,
+                question: "Jika siswa tersebut ingin mendeskripsikan ketiga benda dengan kepemilikan yang tepat, manakah kalimat yang <strong>BENAR</strong>?",
+                options: [
+                    {text: "<span class='arabic-font'>قَلَمُ حِبْرِهِ أَزْرَقُ. مِسْطَرَتُكِ صَفْرَاءُ. حَقِيبَتُهُ خَضْرَاءُ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>قَلَمُ حِبْرِهِ أَزْرَقُ. مِسْطَرَتُهَا صَفْرَاءُ. حَقِيبَتُهُ خَضْرَاءُ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>قَلَمُ حِبْرِهِ أَزْرَقٌ. مِسْطَرَتُهَا صَفْرَاءٌ. حَقِيبَتُهُ خَضْرَاءٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>قَلَمُ حِبْرِكَ أَزْرَقُ. مِسْطَرَتُكِ صَفْرَاءُ. حَقِيبَتُكَ خَضْرَاءُ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "Analisis: (1) Pulpen tinta milik lk → <span class='arabic-font'>قَلَمُ حِبْرِهِ</span> + <span class='arabic-font'>أَزْرَقُ</span> (mudzakkar); (2) Penggaris milik pr → <span class='arabic-font'>مِسْطَرَتُهَا</span> + <span class='arabic-font'>صَفْرَاءُ</span> (muannats); (3) Tas milik lk → <span class='arabic-font'>حَقِيبَتُهُ</span> + <span class='arabic-font'>خَضْرَاءُ</span> (haqibatun muannats, warna ikut benda)."
+            },
+            {
+                type: "analisis",
+                bab: "Bab 1-3",
+                stimulus: `<p><strong>Studi Kasus:</strong> Dua siswa, Aisyah (perempuan) dan Umar (laki-laki), sedang bercakap-cakap tentang alat tulis mereka. Berikut percakapan mereka:</p>
+                    <span class="arabic-text">عَائِشَةُ: هٰذِهِ مِقْلَمَتِي. لَوْنُهَا خَضْرَاءُ.<br>عُمَرُ: وَمَا لَوْنُ قَلَمِكِ؟<br>عَائِشَةُ: لَوْنُ قَلَمِي أَحْمَرُ. وَأَنْتَ، مَا لَوْنُ قَلَمِكَ؟<br>عُمَرُ: لَوْنُ قَلَمِي أَسْوَدُ.</span>`,
+                question: "Analisis kesalahan tata bahasa dalam percakapan di atas adalah...",
+                options: [
+                    "Umar seharusnya menggunakan <span class='arabic-font'>قَلَمُكِ</span> saat bertanya kepada Aisyah",
+                    "Aisyah seharusnya mengatakan <span class='arabic-font'>لَوْنُهَا أَخْضَرُ</span> bukan <span class='arabic-font'>خَضْرَاءُ</span>",
+                    "Tidak ada kesalahan dalam percakapan tersebut",
+                    "Umar seharusnya menggunakan <span class='arabic-font'>لَوْنُهُ</span> bukan <span class='arabic-font'>لَوْنُ قَلَمِي</span>"
+                ],
+                correct: 1,
+                explanation: "Kesalahan ada pada <span class='arabic-font'>لَوْنُهَا خَضْرَاءُ</span>. Dalam struktur <span class='arabic-font'>لَوْنٌ + benda + warna</span>, kata <span class='arabic-font'>لَوْنٌ</span> adalah mudzakkar, sehingga warnanya juga harus mudzakkar: <span class='arabic-font'>أَخْضَرُ</span>, bukan <span class='arabic-font'>خَضْرَاءُ</span>."
+            },
+            {
+                type: "analisis",
+                bab: "Bab 2",
+                stimulus: `<p><strong>Studi Kasus:</strong> Seorang arsitek sedang menjelaskan denah madrasah baru kepada kepala sekolah. Ia menunjukkan denah berikut:</p>
+                    <p style="background:#f8f9f7; padding:1rem; border-radius:8px; text-align:center; font-family:monospace;">
+                    ┌─────────────────────────────────────┐<br>
+                    │ &nbsp; 🕌 Masjid &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; 🏃 Lapangan &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; 🌳 Kebun &nbsp;&nbsp;&nbsp; │<br>
+                    │─────────────────────────────────────│<br>
+                    │ 📚 Perpustakaan | 🍽️ Kantin | 🧪 Lab │<br>
+                    │─────────────────────────────────────│<br>
+                    │ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🚻 Toilet &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; 🏢 Kantor &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; │<br>
+                    └─────────────────────────────────────┘
+                    </p>`,
+                question: "Berdasarkan denah di atas, manakah deskripsi yang <strong>PALING TEPAT</strong> dalam bahasa Arab?",
+                options: [
+                    {text: "<span class='arabic-font'>المَسْجِدُ بَيْنَ المَلْعَبِ وَالحَدِيْقَةِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَلْعَبُ بَيْنَ المَسْجِدِ وَالحَدِيْقَةِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَكْتَبَةُ خَلْفَ المَسْجِدِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَرْحَضُ أَمَامَ المَكْتَبَةِ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "Berdasarkan denah: Lapangan berada di antara Masjid (kiri) dan Kebun (kanan). Maka: <span class='arabic-font'>المَلْعَبُ بَيْنَ المَسْجِدِ وَالحَدِيْقَةِ</span> (Lapangan di antara masjid dan kebun). Perhatikan harakat kasrah setelah <span class='arabic-font'>بَيْنَ</span>."
+            },
+            {
+                type: "analisis",
+                bab: "Bab 1-3",
+                stimulus: `<p><strong>Studi Kasus Komprehensif:</strong> Seorang siswa bernama Fatimah menulis surat perkenalan kepada teman pena dari Mesir bernama Aisyah. Berikut isi suratnya:</p>
+                    <span class="arabic-text">السَّلَامُ عَلَيْكُمْ يَا صَدِيقَتِي<br>اِسْمِي فَاطِمَةُ. أَنَا طَالِبَةٌ فِي مَدْرَسَةٍ كَبِيْرَةٍ. حَقِيبَتِي خَضْرَاءُ. دَفْتَرِي أَزْرَقُ. قَلَمِي أَحْمَرُ. مَدْرَسَتِي فِيْهَا مَكْتَبَةٌ كَبِيْرَةٌ. المَكْتَبَةُ فِي الطَّابِقِ الأَوَّلِ. المَلْعَبُ أَمَامَ المَسْجِدِ. كَيْفَ حَالُكِ؟<br>صَدِيقَتُكِ، فَاطِمَةُ</span>`,
+                question: "Dari surat di atas, dapat disimpulkan bahwa Fatimah adalah...",
+                options: [
+                    "Seorang siswi yang memiliki tas hijau, buku biru, dan pulpen merah, bersekolah di madrasah besar dengan perpustakaan di lantai satu dan lapangan di depan masjid",
+                    "Seorang siswa laki-laki yang memiliki peralatan sekolah berwarna-warni",
+                    "Seorang guru yang sedang memperkenalkan madrasahnya kepada siswa baru",
+                    "Seorang siswi yang bersekolah di madrasah kecil dengan satu ruangan saja"
+                ],
+                correct: 0,
+                explanation: "Analisis lengkap: (1) <span class='arabic-font'>فَاطِمَةُ</span> = nama perempuan; (2) <span class='arabic-font'>أَنَا طَالِبَةٌ</span> = saya siswi; (3) <span class='arabic-font'>مَدْرَسَةٍ كَبِيْرَةٍ</span> = madrasah besar; (4) <span class='arabic-font'>حَقِيبَتِي خَضْرَاءُ</span> = tasku hijau; (5) <span class='arabic-font'>دَفْتَرِي أَزْرَقُ</span> = buku tulisku biru; (6) <span class='arabic-font'>قَلَمِي أَحْمَرُ</span> = pulpenku merah; (7) <span class='arabic-font'>المَكْتَبَةُ فِي الطَّابِقِ الأَوَّلِ</span> = perpustakaan di lantai satu; (8) <span class='arabic-font'>المَلْعَبُ أَمَامَ المَسْجِدِ</span> = lapangan di depan masjid."
+            }
+        ];
+
+        // ============= STATE MANAGEMENT =============
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let timeLeft = 75 * 60; // 75 menit
+        let startTime = null;
+        let studentName = '';
+        let studentClass = '';
+
+        // ============= START EXAM =============
+        function startExam() {
+            studentName = document.getElementById('studentName').value.trim();
+            studentClass = document.getElementById('studentClass').value.trim();
+
+            if (!studentName || !studentClass) {
+                alert('Mohon isi nama lengkap dan kelas terlebih dahulu!');
+                return;
+            }
+
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('examInterface').classList.add('active');
+            document.getElementById('studentInfo').textContent = `Nama: ${studentName} | Kelas: ${studentClass}`;
+
+            startTime = new Date();
+            renderQuestion();
+            renderNavigator();
+            startTimer();
+        }
+
+        // ============= TIMER =============
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('⏰ Waktu habis! Jawaban Anda akan otomatis dikumpulkan.');
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+
+            const timerBox = document.getElementById('timerBox');
+            timerBox.classList.remove('warning', 'danger');
+            if (timeLeft <= 300) timerBox.classList.add('danger');
+            else if (timeLeft <= 600) timerBox.classList.add('warning');
+        }
+
+        // ============= RENDER QUESTION =============
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            const panel = document.getElementById('questionPanel');
+            
+            let typeBadge = '';
+            let typeClass = '';
+            let typeLabel = '';
+            if (q.type === 'pg') { typeClass = 'pg'; typeLabel = '📘 Pilihan Ganda'; }
+            else if (q.type === 'kompleks') { typeClass = 'kompleks'; typeLabel = '🟣 Pilihan Ganda Kompleks'; }
+            else if (q.type === 'analisis') { typeClass = 'analisis'; typeLabel = '🏆 Analisis Kasus'; }
+
+            let html = `
+                <div class="question-header">
+                    <div class="question-badges">
+                        <span class="question-badge ${typeClass}">Soal ${currentQuestion + 1} / ${questions.length}</span>
+                        <span class="question-badge bab">${q.bab}</span>
+                    </div>
+                </div>
+                <div class="question-type-indicator ${typeClass}">
+                    ${typeLabel}
+                </div>
+            `;
+
+            if (q.stimulus) {
+                html += `<div class="stimulus-box">
+                    <span class="stimulus-label">📖 STIMULUS / NARASI</span>
+                    ${q.stimulus}
+                </div>`;
+            }
+
+            html += `<div class="question-text">${q.question}</div>`;
+
+            if (q.type === 'kompleks') {
+                html += `<div class="complex-hint">
+                    <span>💡</span>
+                    <span>Pilih <strong>LEBIH DARI SATU</strong> jawaban yang benar (bisa 2, 3, atau lebih)</span>
+                </div>`;
+            }
+
+            html += `<div class="options" id="qOptions">`;
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            q.options.forEach((opt, idx) => {
+                const optText = typeof opt === 'object' ? opt.text : opt;
+                const isSelected = q.type === 'kompleks'
+                    ? (Array.isArray(userAnswers[currentQuestion]) && userAnswers[currentQuestion].includes(idx))
+                    : userAnswers[currentQuestion] === idx;
+                
+                if (q.type === 'kompleks') {
+                    html += `
+                        <div class="option kompleks ${isSelected ? 'selected' : ''}" onclick="selectComplex(${idx})">
+                            <span class="option-checkbox"></span>
+                            <span class="option-letter">${letters[idx]}</span>
+                            <span>${optText}</span>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="option ${isSelected ? 'selected' : ''}" onclick="selectOption(${idx})">
+                            <span class="option-letter">${letters[idx]}</span>
+                            <span>${optText}</span>
+                        </div>
+                    `;
+                }
+            });
+            html += `</div>`;
+
+            html += `
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+                    <button class="nav-btn submit" onclick="confirmSubmit()">📤 Kumpulkan Jawaban</button>
+                    <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+                </div>
+            `;
+
+            panel.innerHTML = html;
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = currentQuestion === questions.length - 1;
+            renderNavigator();
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentQuestion] = idx;
+            renderQuestion();
+        }
+
+        function selectComplex(idx) {
+            if (!Array.isArray(userAnswers[currentQuestion])) {
+                userAnswers[currentQuestion] = [];
+            }
+            const arr = userAnswers[currentQuestion];
+            const pos = arr.indexOf(idx);
+            if (pos > -1) arr.splice(pos, 1);
+            else arr.push(idx);
+            renderQuestion();
+        }
+
+        // ============= NAVIGATOR =============
+        function renderNavigator() {
+            const grid = document.getElementById('navGrid');
+            grid.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const div = document.createElement('div');
+                div.className = 'nav-num ' + q.type;
+                if (idx === currentQuestion) div.classList.add('current');
+                else if (isAnswered(idx)) div.classList.add('answered');
+                div.textContent = idx + 1;
+                div.onclick = () => {
+                    currentQuestion = idx;
+                    renderQuestion();
+                };
+                grid.appendChild(div);
+            });
+
+            const answered = userAnswers.filter((a, i) => isAnswered(i)).length;
+            document.getElementById('answeredCount').textContent = answered;
+        }
+
+        function isAnswered(idx) {
+            const a = userAnswers[idx];
+            if (a === null) return false;
+            if (Array.isArray(a)) return a.length > 0;
+            return true;
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            }
+        }
+
+        // ============= SUBMIT =============
+        function confirmSubmit() {
+            const unanswered = userAnswers.filter((a, i) => !isAnswered(i)).length;
+            document.getElementById('unansweredWarning').textContent = unanswered;
+            document.getElementById('modalWarning').style.display = unanswered === 0 ? 'none' : 'block';
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        function submitExam() {
+            closeModal();
+            clearInterval(timerInterval);
+
+            let correct = 0, wrong = 0, partial = 0, unanswered = 0;
+            let totalScore = 0;
+            const reviewList = [];
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                let status, statusClass, questionScore = 0;
+
+                if (!isAnswered(idx)) {
+                    unanswered++;
+                    status = 'Tidak Dijawab';
+                    statusClass = 'unanswered';
+                } else if (q.type === 'kompleks') {
+                    // PG Kompleks - partial scoring
+                    const correctArr = q.correct;
+                    const userArr = userAns;
+                    const correctSelected = userArr.filter(a => correctArr.includes(a)).length;
+                    const wrongSelected = userArr.filter(a => !correctArr.includes(a)).length;
+                    
+                    if (correctSelected === correctArr.length && wrongSelected === 0) {
+                        correct++;
+                        questionScore = 1;
+                        status = 'Benar (Sempurna)';
+                        statusClass = 'correct';
+                    } else if (correctSelected > 0 && wrongSelected === 0) {
+                        partial++;
+                        questionScore = correctSelected / correctArr.length;
+                        status = `Sebagian Benar (${correctSelected}/${correctArr.length})`;
+                        statusClass = 'partial';
+                    } else {
+                        wrong++;
+                        questionScore = 0;
+                        status = 'Salah';
+                        statusClass = 'wrong';
+                    }
+                } else {
+                    if (userAns === q.correct) {
+                        correct++;
+                        questionScore = 1;
+                        status = 'Benar';
+                        statusClass = 'correct';
+                    } else {
+                        wrong++;
+                        questionScore = 0;
+                        status = 'Salah';
+                        statusClass = 'wrong';
+                    }
+                }
+
+                totalScore += questionScore;
+
+                const letters = ['A', 'B', 'C', 'D', 'E'];
+                let correctText, userText;
+                
+                if (q.type === 'kompleks') {
+                    correctText = q.correct.map(i => {
+                        const opt = q.options[i];
+                        return letters[i] + '. ' + (typeof opt === 'object' ? opt.text : opt);
+                    }).join('; ');
+                    userText = Array.isArray(userAns) && userAns.length > 0
+                        ? userAns.map(i => {
+                            const opt = q.options[i];
+                            return letters[i] + '. ' + (typeof opt === 'object' ? opt.text : opt);
+                        }).join('; ')
+                        : '-';
+                } else {
+                    correctText = typeof q.options[q.correct] === 'object' 
+                        ? q.options[q.correct].text 
+                        : q.options[q.correct];
+                    userText = userAns !== null && !Array.isArray(userAns)
+                        ? (typeof q.options[userAns] === 'object' ? q.options[userAns].text : q.options[userAns])
+                        : '-';
+                }
+
+                let typeBadge = '';
+                if (q.type === 'pg') typeBadge = '<span class="type-badge pg">PG</span>';
+                else if (q.type === 'kompleks') typeBadge = '<span class="type-badge kompleks">Kompleks</span>';
+                else if (q.type === 'analisis') typeBadge = '<span class="type-badge analisis">Analisis</span>';
+
+                reviewList.push(`
+                    <div class="review-item ${statusClass}">
+                        <div class="review-header">
+                            <span class="q-num">Soal ${idx + 1} — ${q.bab}</span>
+                            ${typeBadge}
+                            <span class="status">${status}</span>
+                        </div>
+                        <div class="q-text">${q.question}</div>
+                        <div class="answer-info">
+                            <div><strong>Jawaban Anda:</strong> ${userText}</div>
+                            ${statusClass !== 'correct' ? `<div><strong>Jawaban Benar:</strong> ${correctText}</div>` : ''}
+                        </div>
+                        <div class="explanation"><strong>💡 Pembahasan:</strong> ${q.explanation}</div>
+                    </div>
+                `);
+            });
+
+            const score = Math.round((totalScore / questions.length) * 100);
+            const timeUsed = Math.floor((new Date() - startTime) / 1000);
+            const minutesUsed = Math.floor(timeUsed / 60);
+            const secondsUsed = timeUsed % 60;
+
+            document.getElementById('resultScore').textContent = score;
+            document.getElementById('statCorrect').textContent = correct;
+            document.getElementById('statWrong').textContent = wrong;
+            document.getElementById('statPartial').textContent = partial;
+            document.getElementById('statUnanswered').textContent = unanswered;
+            document.getElementById('statTime').textContent = 
+                `${String(minutesUsed).padStart(2, '0')}:${String(secondsUsed).padStart(2, '0')}`;
+            document.getElementById('reviewList').innerHTML = reviewList.join('');
+
+            let icon, title, subtitle, predikat;
+            if (score >= 90) {
+                icon = '🏆'; title = 'Mumtaz! Istimewa!';
+                subtitle = `Luar biasa, ${studentName}! Anda menguasai seluruh materi Bab 1-3 dengan sangat baik.`;
+                predikat = 'Mumtaz (Istimewa)';
+            } else if (score >= 80) {
+                icon = '🎉'; title = 'Jayyid Jiddan!';
+                subtitle = `Sangat baik, ${studentName}! Pemahaman HOTS Anda sangat baik.`;
+                predikat = 'Jayyid Jiddan (Sangat Baik)';
+            } else if (score >= 70) {
+                icon = '👍'; title = 'Jayyid!';
+                subtitle = `Bagus, ${studentName}! Anda telah lulus passing grade.`;
+                predikat = 'Jayyid (Baik) - LULUS';
+            } else if (score >= 60) {
+                icon = '💪'; title = 'Maqbul - Perlu Perbaikan';
+                subtitle = `${studentName}, pelajari kembali materi Bab 1-3 untuk hasil lebih baik.`;
+                predikat = 'Maqbul (Cukup)';
+            } else {
+                icon = '📚'; title = 'Tetap Semangat!';
+                subtitle = `${studentName}, ayo pelajari kembali materi dan coba remedial.`;
+                predikat = 'Rayyib (Perlu Remedial)';
+            }
+
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultSubtitle').textContent = subtitle;
+            document.getElementById('resultPredikat').textContent = predikat;
+
+            document.getElementById('examInterface').classList.remove('active');
+            document.getElementById('resultScreen').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>

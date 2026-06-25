@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1 - At-Ta'aruf | المواد الدراسية للغة العربية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0d7377;
+            --primary-dark: #095456;
+            --accent: #d4a017;
+            --accent-light: #f4c430;
+            --dark: #1a3a3a;
+            --light: #f8f9f7;
+            --gray: #6c757d;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+        }
+        .arabic-font {
+            font-family: 'Amiri', serif;
+            font-size: 1.4em;
+            color: var(--primary-dark);
+            direction: ltr; /* Disesuaikan agar sejajar dengan teks latin di tabel */
+        }
+        .arabic-title {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        /* Breadcrumb & Top Navigation */
+        .page-header {
+            background: var(--white);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0.8rem;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        
+        .top-nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-nav {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        .btn-nav:hover { background: var(--primary); color: var(--white); }
+        .btn-nav.btn-accent {
+            background: var(--accent);
+            color: var(--dark);
+            border-color: var(--accent);
+            box-shadow: 0 4px 10px rgba(212, 160, 23, 0.3);
+        }
+        .btn-nav.btn-accent:hover {
+            background: var(--accent-light);
+            border-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        /* Chapter Title */
+        .chapter-title-section {
+            text-align: center;
+            padding: 4rem 5% 3rem;
+            background: linear-gradient(135deg, rgba(13,115,119,0.05) 0%, rgba(212,160,23,0.05) 100%);
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .chapter-number {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .chapter-title-section h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .chapter-desc {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        /* Content Area */
+        .content-area {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+        .content-area h2 {
+            color: var(--primary-dark);
+            font-size: 1.6rem;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+        .content-area h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+        }
+        .content-area p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+        .content-area ul, .content-area ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .content-area li { margin-bottom: 0.5rem; }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+        }
+        th {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        tr:hover { background: #f1f8f8; }
+        td.arabic-col {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: #e0f2f1;
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .highlight-box h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Dialog Box */
+        .dialog-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .dialog-bubble {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .dialog-bubble.left { border-left: 4px solid var(--primary); }
+        .dialog-bubble.right { border-right: 4px solid var(--accent); }
+        .dialog-bubble .speaker {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .dialog-bubble .arabic-font {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+            text-align: right;
+        }
+        .dialog-bubble .translation {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* Exam Tips Box */
+        .exam-tips {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: var(--dark);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            box-shadow: 0 8px 20px rgba(212, 160, 23, 0.2);
+        }
+        .exam-tips h3 {
+            color: var(--dark);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .exam-tips ul { padding-left: 1.2rem; }
+        .exam-tips li { margin-bottom: 0.5rem; font-weight: 500; }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 5% 1.5rem;
+            margin-top: 4rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        .footer-col h4 {
+            color: var(--accent-light);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .footer-col a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--accent-light); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .arabic-title { font-size: 2.2rem; }
+            .dialog-container { grid-template-columns: 1fr; }
+            .top-nav { gap: 0.5rem; }
+            .btn-nav { padding: 0.5rem 1rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="page-header">
+        <nav class="breadcrumb">
+            <a href="index.html">المواد الدراسية للغة العربية</a> | 
+            <a href="index.html#bab">Daftar Bab</a> | 
+            <a href="index.html#penulis">Penulis</a>
+        </nav>
+        <div class="top-nav">
+            <a href="index.html" class="btn-nav">🏠 Beranda</a>
+            <a href="uji-formatif-1.html" class="btn-nav btn-accent">📝 Uji Formatif Bab 1</a>
+            <a href="2.html" class="btn-nav">Bab Selanjutnya →</a>
+        </div>
+    </header>
+
+    <!-- Chapter Title -->
+    <section class="chapter-title-section">
+        <span class="chapter-number">BAB 1</span>
+        <h1 class="arabic-title">التعارف</h1>
+        <h2>At-Ta'aruf (Perkenalan)</h2>
+        <p class="chapter-desc">
+            Memahami dasar-dasar perkenalan diri dan orang lain, kosakata dasar, kata ganti (dhomir), 
+            kata tunjuk (isim isyarah), kata tanya, dan struktur kalimat dasar (mubtada' & khabar) dalam bahasa Arab.
+        </p>
+    </section>
+
+    <!-- Content Area -->
+    <main class="content-area">
+
+        <!-- A. Kosakata Dasar -->
+        <h2>A. Kosakata Dasar Perkenalan (المفردات)</h2>
+        <p>Sebelum memulai percakapan, kita perlu mengenal kosakata dasar yang sering digunakan dalam perkenalan:</p>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Bahasa Arab</th>
+                        <th>Latin</th>
+                        <th>Arti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td class="arabic-col">اِسْمٌ</td><td>Ismun</td><td>Nama</td></tr>
+                    <tr><td>2</td><td class="arabic-col">عُمْرٌ</td><td>'Umrun</td><td>Umur</td></tr>
+                    <tr><td>3</td><td class="arabic-col">بَلَدٌ</td><td>Baladun</td><td>Negara/Asal</td></tr>
+                    <tr><td>4</td><td class="arabic-col">مَدْرَسَةٌ</td><td>Madrasatun</td><td>Sekolah</td></tr>
+                    <tr><td>5</td><td class="arabic-col">صَدِيقٌ</td><td>Shadiqun</td><td>Teman</td></tr>
+                    <tr><td>6</td><td class="arabic-col">هِوَايَةٌ</td><td>Hawayatun</td><td>Hobi</td></tr>
+                    <tr><td>7</td><td class="arabic-col">طَالِبٌ / طَالِبَةٌ</td><td>Tholibun / Tholibatun</td><td>Siswa / Siswi</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- B. Ungkapan Sapaan -->
+        <h2>B. Ungkapan Sapaan dan Salam (التحية)</h2>
+        <p>Dalam budaya Islam, perkenalan selalu diawali dengan salam. Berikut adalah ungkapan sapaan dan responsnya:</p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ungkapan</th>
+                        <th>Arti</th>
+                        <th>Respons</th>
+                        <th>Arti Respons</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="arabic-col">السَّلَامُ عَلَيْكُمْ</td>
+                        <td>Semoga keselamatan atasmu</td>
+                        <td class="arabic-col">وَعَلَيْكُمُ السَّلَامُ</td>
+                        <td>Dan atasmu juga</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">صَبَاحُ الخَيْرِ</td>
+                        <td>Selamat Pagi</td>
+                        <td class="arabic-col">صَبَاحُ النُّوْرِ</td>
+                        <td>Selamat Pagi (Jawaban)</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">أَهْلًا وَسَهْلًا</td>
+                        <td>Selamat Datang</td>
+                        <td class="arabic-col">أَهْلًا وَسَهْلًا</td>
+                        <td>Selamat Datang (Jawaban)</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">شُكْرًا</td>
+                        <td>Terima kasih</td>
+                        <td class="arabic-col">عَفْوًا</td>
+                        <td>Sama-sama</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">مَعَ السَّلَامَةِ</td>
+                        <td>Selamat Jalan</td>
+                        <td class="arabic-col">مَعَ السَّلَامَةِ</td>
+                        <td>Selamat Jalan (Jawaban)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- C. Dhomir Munfashil -->
+        <h2>C. Dhomir Munfashil (Kata Ganti Terpisah)</h2>
+        <p>Dhomir munfashil adalah kata ganti yang berdiri sendiri. Dalam bahasa Arab, kata ganti dibedakan berdasarkan orang (pembicara, yang diajak bicara, dan yang dibicarakan) serta jenis kelaminnya (mudzakkar/laki-laki dan muannats/perempuan).</p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th>Bahasa Arab</th>
+                        <th>Latin</th>
+                        <th>Arti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td rowspan="2">Pembicara</td><td class="arabic-col">أَنَا</td><td>Ana</td><td>Saya</td></tr>
+                    <tr><td class="arabic-col">نَحْنُ</td><td>Nahnu</td><td>Kami / Kita</td></tr>
+                    
+                    <tr><td rowspan="5">Yang Diajak Bicara</td><td class="arabic-col">أَنْتَ</td><td>Anta</td><td>Kamu (Lk)</td></tr>
+                    <tr><td class="arabic-col">أَنْتِ</td><td>Anti</td><td>Kamu (Pr)</td></tr>
+                    <tr><td class="arabic-col">أَنْتُمَا</td><td>Antuma</td><td>Kamu Berdua</td></tr>
+                    <tr><td class="arabic-col">أَنْتُمْ</td><td>Antum</td><td>Kalian (Lk)</td></tr>
+                    <tr><td class="arabic-col">أَنْتُنَّ</td><td>Antunna</td><td>Kalian (Pr)</td></tr>
+
+                    <tr><td rowspan="5">Yang Dibicarakan</td><td class="arabic-col">هُوَ</td><td>Huwa</td><td>Dia (Lk)</td></tr>
+                    <tr><td class="arabic-col">هِيَ</td><td>Hiya</td><td>Dia (Pr)</td></tr>
+                    <tr><td class="arabic-col">هُمَا</td><td>Huma</td><td>Mereka Berdua</td></tr>
+                    <tr><td class="arabic-col">هُمْ</td><td>Hum</td><td>Mereka (Lk)</td></tr>
+                    <tr><td class="arabic-col">هُنَّ</td><td>Hunna</td><td>Mereka (Pr)</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- D. Isim Isyarah -->
+        <h2>D. Isim Isyarah (Kata Tunjuk)</h2>
+        <p>Isim isyarah digunakan untuk menunjuk benda. Penggunaannya harus disesuaikan dengan jenis kelamin benda yang ditunjuk (Mudzakkar atau Muannats).</p>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jarak</th>
+                        <th>Mudzakkar (Laki-laki)</th>
+                        <th>Muannats (Perempuan)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dekat (Ini)</td>
+                        <td class="arabic-col">هٰذَا <br><small>(Hadza)</small></td>
+                        <td class="arabic-col">هٰذِهِ <br><small>(Hadzihi)</small></td>
+                    </tr>
+                    <tr>
+                        <td>Jauh (Itu)</td>
+                        <td class="arabic-col">ذٰلِكَ <br><small>(Dzalika)</small></td>
+                        <td class="arabic-col">تِلْكَ <br><small>(Tilka)</small></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p><strong>Contoh:</strong></p>
+        <ul>
+            <li><span class="arabic-font">هٰذَا طَالِبٌ</span> (Hadza tholibun) = Ini seorang siswa.</li>
+            <li><span class="arabic-font">هٰذِهِ طَالِبَةٌ</span> (Hadzihi tholibatun) = Ini seorang siswi.</li>
+        </ul>
+
+        <!-- E. Kata Tanya -->
+        <h2>E. Kata Tanya (أَدَوَاتُ الِاسْتِفْهَامِ)</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bahasa Arab</th>
+                        <th>Latin</th>
+                        <th>Arti</th>
+                        <th>Contoh Penggunaan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="arabic-col">مَنْ</td><td>Man</td><td>Siapa</td>
+                        <td class="arabic-col">مَنِ اسْمُكَ؟</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">مَا</td><td>Maa</td><td>Apa</td>
+                        <td class="arabic-col">مَا هٰذَا؟</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">مِنْ أَيْنَ</td><td>Min Ayna</td><td>Dari mana</td>
+                        <td class="arabic-col">مِنْ أَيْنَ أَنْتَ؟</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">كَيْفَ</td><td>Kaifa</td><td>Bagaimana</td>
+                        <td class="arabic-col">كَيْفَ حَالُكَ؟</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">هَلْ</td><td>Hal</td><td>Apakah</td>
+                        <td class="arabic-col">هَلْ أَنْتَ طَالِبٌ؟</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- F. Mubtada' dan Khabar -->
+        <h2>F. Mubtada' dan Khabar (المبتدأ والخبر)</h2>
+        <p>Dalam bahasa Arab, kalimat yang diawali dengan kata benda disebut <strong>Jumlah Ismiyyah</strong>, yang terdiri dari dua komponen utama:</p>
+        <ul>
+            <li><strong>Mubtada' (المبتدأ):</strong> Subjek yang berada di awal kalimat. Hukumnya harus <em>marfu'</em (dhommah).</li>
+            <li><strong>Khabar (الخبر):</strong> Predikat yang menjelaskan Mubtada'. Hukumnya juga harus <em>marfu'</em (dhommah).</li>
+        </ul>
+        
+        <div class="highlight-box">
+            <h4>💡 Kaidah Penting (Kesesuaian Mudzakkar & Muannats)</h4>
+            <p>Mubtada' dan Khabar harus saling menyesuaikan dalam hal jenis kelamin (Mudzakkar/Muannats) dan jumlah (Tunggal/Dual/Jamak).</p>
+            <ul>
+                <li>Jika Mubtada' Mudzakkar, maka Khabar harus Mudzakkar. <br>Contoh: <span class="arabic-font">هُوَ طَالِبٌ</span> (Dia adalah seorang siswa).</li>
+                <li>Jika Mubtada' Muannats, maka Khabar harus Muannats. <br>Contoh: <span class="arabic-font">هِيَ طَالِبَةٌ</span> (Dia adalah seorang siswi).</li>
+            </ul>
+        </div>
+
+        <!-- G. Contoh Percakapan -->
+        <h2>G. Contoh Teks Percakapan (الحوار)</h2>
+        <p>Perhatikan contoh dialog perkenalan antara dua siswa berikut ini:</p>
+
+        <div class="dialog-container">
+            <div class="dialog-bubble left">
+                <div class="speaker">Ahmad:</div>
+                <div class="arabic-font">السَّلَامُ عَلَيْكُمْ</div>
+                <div class="translation">Assalamu'alaikum (Semoga keselamatan atasmu)</div>
+            </div>
+            <div class="dialog-bubble right">
+                <div class="speaker">Faruq:</div>
+                <div class="arabic-font">وَعَلَيْكُمُ السَّلَامُ</div>
+                <div class="translation">Wa'alaikumussalam (Dan atasmu juga)</div>
+            </div>
+            <div class="dialog-bubble left">
+                <div class="speaker">Ahmad:</div>
+                <div class="arabic-font">مَا اسْمُكَ؟</div>
+                <div class="translation">Siapa namamu?</div>
+            </div>
+            <div class="dialog-bubble right">
+                <div class="speaker">Faruq:</div>
+                <div class="arabic-font">اِسْمِي فَارُوْقٌ. وَمَا اسْمُكَ؟</div>
+                <div class="translation">Namaku Faruq. Dan siapa namamu?</div>
+            </div>
+            <div class="dialog-bubble left">
+                <div class="speaker">Ahmad:</div>
+                <div class="arabic-font">اِسْمِي أَحْمَدٌ. مِنْ أَيْنَ أَنْتَ؟</div>
+                <div class="translation">Namaku Ahmad. Dari mana kamu?</div>
+            </div>
+            <div class="dialog-bubble right">
+                <div class="speaker">Faruq:</div>
+                <div class="arabic-font">أَنَا مِنْ مَالَانغ. وَأَنْتَ؟</div>
+                <div class="translation">Saya dari Malang. Dan kamu?</div>
+            </div>
+            <div class="dialog-bubble left">
+                <div class="speaker">Ahmad:</div>
+                <div class="arabic-font">أَنَا مِنْ بُوكِيتِنْغِي. كَيْفَ حَالُكَ؟</div>
+                <div class="translation">Saya dari Bukittinggi. Bagaimana kabarmu?</div>
+            </div>
+            <div class="dialog-bubble right">
+                <div class="speaker">Faruq:</div>
+                <div class="arabic-font">بِخَيْرٍ، الحَمْدُ لِلَّهِ. وَأَنْتَ؟</div>
+                <div class="translation">Baik, Alhamdulillah. Dan kamu?</div>
+            </div>
+        </div>
+
+        <!-- H. Latihan -->
+        <h2>H. Latihan (التدريبات)</h2>
+        <p>Untuk menguji pemahaman Anda, cobalah kerjakan latihan singkat berikut:</p>
+        
+        <h3>Latihan 1: Tentukan 1 kata yang berbeda (dari sisi Mudzakkar/Muannats)!</h3>
+        <ol>
+            <li>طَالِبٌ - طَالِبَةٌ - مَدْرَسَةٌ <br><em>(Jawaban: Tholibun, karena yang lain Muannats)</em></li>
+            <li>هٰذَا - هٰذِهِ - تِلْكَ <br><em>(Jawaban: Hadza, karena yang lain Muannats)</em></li>
+        </ol>
+
+        <h3>Latihan 2: Terjemahkan kalimat berikut ke dalam Bahasa Arab!</h3>
+        <ol>
+            <li>Saya siswa. <br><em>(Jawaban: أَنَا طَالِبٌ)</em></li>
+            <li>Ini perpustakaan. <br><em>(Jawaban: هٰذِهِ مَكْتَبَةٌ)</em></li>
+            <li>Dari mana kamu (lk)? <br><em>(Jawaban: مِنْ أَيْنَ أَنْتَ؟)</em></li>
+        </ol>
+
+        <!-- Poin Penting -->
+        <div class="exam-tips">
+            <h3>🎯 Poin Penting untuk Diingat</h3>
+            <ul>
+                <li>Pahami perbedaan kata ganti (Dhomir) untuk laki-laki (Mudzakkar) dan perempuan (Muannats).</li>
+                <li>Hafalkan pasangan salam dan responsnya (Contoh: Sabahul khair -> Sabahun nur).</li>
+                <li>Ingat aturan penggunaan Isim Isyarah: <strong>Hadza</strong> untuk benda laki-laki, <strong>Hadzihi</strong> untuk benda perempuan.</li>
+                <li>Pahami struktur Mubtada' dan Khabar: Keduanya harus sesuai Mudzakkar/Muannats dan berharakat akhir dhommah (marfu').</li>
+                <li>Kuasai kosakata dasar perkenalan (nama, asal, sekolah, dll).</li>
+            </ul>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <div class="page-header" style="box-shadow: 0 -2px 10px rgba(0,0,0,0.05); position: relative;">
+        <div class="top-nav">
+            <a href="index.html" class="btn-nav">🏠 Kembali ke Beranda</a>
+            <a href="uji-formatif-1.html" class="btn-nav btn-accent">✍️ Uji Formatif Bab 1</a>
+            <a href="2.html" class="btn-nav">Bab Selanjutnya →</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>المواد الدراسية للغة العربية</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8; line-height: 1.6;">
+                    Buku ajar Bahasa Arab untuk siswa MTs Kelas VII. 
+                    Diterbitkan oleh MTsN 6 Agam.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak</h4>
+                <a href="mailto:nightiangel.girl@gmail.com">nightiangel.girl@gmail.com</a>
+                <a href="#">MTsN 6 Agam</a>
+                <a href="#">Sumatera Barat, Indonesia</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <strong>Elmira Apsuzar</strong> - MTsN 6 Agam. Hak Cipta Dilindungi Undang-Undang.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

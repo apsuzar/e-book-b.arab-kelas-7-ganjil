@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2 - Al-Marafiq Al-Madrasiyyah | المواد الدراسية للغة العربية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0d7377;
+            --primary-dark: #095456;
+            --accent: #d4a017;
+            --accent-light: #f4c430;
+            --dark: #1a3a3a;
+            --light: #f8f9f7;
+            --gray: #6c757d;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+        }
+        .arabic-font {
+            font-family: 'Amiri', serif;
+            font-size: 1.4em;
+            color: var(--primary-dark);
+            direction: ltr;
+        }
+        .arabic-title {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        /* Header */
+        .page-header {
+            background: var(--white);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0.8rem;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .top-nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-nav {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        .btn-nav:hover { background: var(--primary); color: var(--white); }
+        .btn-nav.btn-accent {
+            background: var(--accent);
+            color: var(--dark);
+            border-color: var(--accent);
+            box-shadow: 0 4px 10px rgba(212, 160, 23, 0.3);
+        }
+        .btn-nav.btn-accent:hover {
+            background: var(--accent-light);
+            border-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        /* Chapter Title */
+        .chapter-title-section {
+            text-align: center;
+            padding: 4rem 5% 3rem;
+            background: linear-gradient(135deg, rgba(13,115,119,0.05) 0%, rgba(212,160,23,0.05) 100%);
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .chapter-number {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .chapter-title-section h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .chapter-desc {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        /* Content Area */
+        .content-area {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+        .content-area h2 {
+            color: var(--primary-dark);
+            font-size: 1.6rem;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+        .content-area h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+        }
+        .content-area p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+        .content-area ul, .content-area ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .content-area li { margin-bottom: 0.5rem; }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+        }
+        th {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        tr:hover { background: #f1f8f8; }
+        td.arabic-col {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: #e0f2f1;
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .highlight-box h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .highlight-box.warning {
+            background: #fff8e1;
+            border-left-color: var(--accent);
+        }
+        .highlight-box.warning h4 {
+            color: #b8860b;
+        }
+
+        /* Dialog Box */
+        .dialog-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .dialog-bubble {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .dialog-bubble.left { border-left: 4px solid var(--primary); }
+        .dialog-bubble.right { border-right: 4px solid var(--accent); }
+        .dialog-bubble .speaker {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .dialog-bubble .arabic-font {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+            text-align: right;
+        }
+        .dialog-bubble .translation {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* Exam Tips Box */
+        .exam-tips {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: var(--dark);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            box-shadow: 0 8px 20px rgba(212, 160, 23, 0.2);
+        }
+        .exam-tips h3 {
+            color: var(--dark);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .exam-tips ul { padding-left: 1.2rem; }
+        .exam-tips li { margin-bottom: 0.5rem; font-weight: 500; }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 5% 1.5rem;
+            margin-top: 4rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        .footer-col h4 {
+            color: var(--accent-light);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .footer-col a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--accent-light); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .arabic-title { font-size: 2.2rem; }
+            .dialog-container { grid-template-columns: 1fr; }
+            .top-nav { gap: 0.5rem; }
+            .btn-nav { padding: 0.5rem 1rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="page-header">
+        <nav class="breadcrumb">
+            <a href="index.html">المواد الدراسية للغة العربية</a> | 
+            <a href="index.html#bab">Daftar Bab</a> | 
+            <a href="index.html#penulis">Penulis</a>
+        </nav>
+        <div class="top-nav">
+            <a href="1.html" class="btn-nav">← Bab Sebelumnya</a>
+            <a href="uji-formatif-2.html" class="btn-nav btn-accent">📝 Uji Formatif Bab 2</a>
+            <a href="3.html" class="btn-nav">Bab Selanjutnya →</a>
+        </div>
+    </header>
+
+    <!-- Chapter Title -->
+    <section class="chapter-title-section">
+        <span class="chapter-number">BAB 2</span>
+        <h1 class="arabic-title">المرافق المدرسية</h1>
+        <h2>Al-Marafiq Al-Madrasiyyah (Fasilitas Madrasah)</h2>
+        <p class="chapter-desc">
+            Memahami kosakata fasilitas madrasah, kata sifat (na'at/man'ut), dan keterangan tempat (dzaraf makan) 
+            untuk mendeskripsikan lingkungan sekolah dalam bahasa Arab.
+        </p>
+    </section>
+
+    <!-- Content Area -->
+    <main class="content-area">
+
+        <!-- A. Kosakata Fasilitas -->
+        <h2>A. Kosakata Fasilitas Madrasah (المفردات)</h2>
+        <p>Sebelum mendeskripsikan madrasah, kita perlu mengenal kosakata fasilitas yang ada di dalamnya:</p>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Bahasa Arab</th>
+                        <th>Latin</th>
+                        <th>Arti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td class="arabic-col">فَصْلٌ</td><td>Fashlun</td><td>Ruang Kelas</td></tr>
+                    <tr><td>2</td><td class="arabic-col">مَكْتَبَةٌ</td><td>Maktabatun</td><td>Perpustakaan</td></tr>
+                    <tr><td>3</td><td class="arabic-col">مَعْمَلٌ</td><td>Ma'malun</td><td>Laboratorium</td></tr>
+                    <tr><td>4</td><td class="arabic-col">مَلْعَبٌ رِيَاضِيٌّ</td><td>Mal'abun Riyadhiyyun</td><td>Lapangan Olahraga</td></tr>
+                    <tr><td>5</td><td class="arabic-col">مَصَفٌّ</td><td>Masshafun</td><td>Kantin</td></tr>
+                    <tr><td>6</td><td class="arabic-col">مَرْحَضٌ</td><td>Marhadhun</td><td>Toilet / Kamar Mandi</td></tr>
+                    <tr><td>7</td><td class="arabic-col">مَسْجِدٌ</td><td>Masjidun</td><td>Masjid / Musholla</td></tr>
+                    <tr><td>8</td><td class="arabic-col">سَبُّوْرَةٌ</td><td>Sabburatun</td><td>Papan Tulis</td></tr>
+                    <tr><td>9</td><td class="arabic-col">طَاوِلَةٌ</td><td>Thawilatun</td><td>Meja</td></tr>
+                    <tr><td>10</td><td class="arabic-col">كُرْسِيٌّ</td><td>Kursiyyun</td><td>Kursi</td></tr>
+                    <tr><td>11</td><td class="arabic-col">مُدِيْرُ المَدْرَسَةِ</td><td>Mudirul Madrasati</td><td>Kepala Madrasah</td></tr>
+                    <tr><td>12</td><td class="arabic-col">غُرْفَةُ المُعَلِّمِيْنَ</td><td>Ghurfatul Mu'allimin</td><td>Ruang Guru</td></tr>
+                    <tr><td>13</td><td class="arabic-col">مِخْزَنٌ</td><td>Makhzanun</td><td>Gudang</td></tr>
+                    <tr><td>14</td><td class="arabic-col">حَدِيْقَةٌ</td><td>Hadîqatun</td><td>Kebun / Taman</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- B. Bagian-Bagian Madrasah -->
+        <h2>B. Bagian-Bagian Madrasah</h2>
+        <p>Selain ruangan, ada beberapa bagian bangunan yang perlu kita ketahui:</p>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bahasa Arab</th>
+                        <th>Latin</th>
+                        <th>Arti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="arabic-col">الطَّابِقُ الأَرْضِيُّ</td><td>At-Thabiqul Ardhiyy</td><td>Lantai Dasar</td></tr>
+                    <tr><td class="arabic-col">الطَّابِقُ الأَوَّلُ</td><td>At-Thabiqul Awwal</td><td>Lantai Satu</td></tr>
+                    <tr><td class="arabic-col">الدَّرْجُ</td><td>Ad-Darju</td><td>Tangga</td></tr>
+                    <tr><td class="arabic-col">البَابُ</td><td>Al-Babu</td><td>Pintu</td></tr>
+                    <tr><td class="arabic-col">الشُّبَّاكُ</td><td>Asy-Syubbaku</td><td>Jendela</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- C. Kata Sifat -->
+        <h2>C. Kata Sifat (النَّعْتُ)</h2>
+        <p>Kata sifat (na'ut) digunakan untuk menjelaskan atau menerangkan keadaan suatu benda. Dalam bahasa Arab, kata sifat harus <strong>sesuai</strong> dengan kata yang disifati (man'ut) dalam hal jenis kelamin (mudzakkar/muannats), jumlah, dan definitif (ma'rifat/nakirah).</p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Arti</th>
+                        <th>Mudzakkar (Lk)</th>
+                        <th>Muannats (Pr)</th>
+                        <th>Lawan Kata</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Indah / Jelek</td><td class="arabic-col">جَمِيْلٌ</td><td class="arabic-col">جَمِيْلَةٌ</td><td>قَبِيْحٌ / قَبِيْحَةٌ</td></tr>
+                    <tr><td>Besar / Kecil</td><td class="arabic-col">كَبِيْرٌ</td><td class="arabic-col">كَبِيْرَةٌ</td><td>صَغِيْرٌ / صَغِيْرَةٌ</td></tr>
+                    <tr><td>Rajin / Malas</td><td class="arabic-col">مُجْتَهِدٌ</td><td class="arabic-col">مُجْتَهِدَةٌ</td><td>كَسْلاَنٌ / كَسْلاَنَةٌ</td></tr>
+                    <tr><td>Jauh / Dekat</td><td class="arabic-col">بَعِيْدٌ</td><td class="arabic-col">بَعِيْدَةٌ</td><td>قَرِيْبٌ / قَرِيْبَةٌ</td></tr>
+                    <tr><td>Pandai / Bodoh</td><td class="arabic-col">ذَكِيٌّ</td><td class="arabic-col">ذَكِيَّةٌ</td><td>غَبِيٌّ / غَبِيَّةٌ</td></tr>
+                    <tr><td>Panjang / Pendek</td><td class="arabic-col">طَوِيْلٌ</td><td class="arabic-col">طَوِيْلَةٌ</td><td>قَصِيْرٌ / قَصِيْرَةٌ</td></tr>
+                    <tr><td>Baru / Lama</td><td class="arabic-col">جَدِيْدٌ</td><td class="arabic-col">جَدِيْدَةٌ</td><td>قَدِيْمٌ / قَدِيْمَةٌ</td></tr>
+                    <tr><td>Banyak / Sedikit</td><td class="arabic-col">كَثِيْرٌ</td><td class="arabic-col">كَثِيْرَةٌ</td><td>قَلِيْلٌ / قَلِيْلَةٌ</td></tr>
+                    <tr><td>Ringan / Berat</td><td class="arabic-col">خَفِيْفٌ</td><td class="arabic-col">خَفِيْفَةٌ</td><td>ثَقِيْلٌ / ثَقِيْلَةٌ</td></tr>
+                    <tr><td>Luas / Sempit</td><td class="arabic-col">وَاسِعٌ</td><td class="arabic-col">وَاسِعَةٌ</td><td>ضَيِّقٌ / ضَيِّقَةٌ</td></tr>
+                    <tr><td>Baik / Buruk</td><td class="arabic-col">جَيِّدٌ</td><td class="arabic-col">جَيِّدَةٌ</td><td>سَيِّئٌ / سَيِّئَةٌ</td></tr>
+                    <tr><td>Bersih / Kotor</td><td class="arabic-col">نَظِيْفٌ</td><td class="arabic-col">نَظِيْفَةٌ</td><td>وَسِخٌ / وَسِخَةٌ</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="highlight-box">
+            <h4>💡 Kaidah Penting Na'ut (Kata Sifat)</h4>
+            <ul>
+                <li>Jika <strong>man'ut (yang disifati) mudzakkar</strong>, maka <strong>na'ut (kata sifat) juga harus mudzakkar</strong>.<br>
+                    Contoh: <span class="arabic-font">مَلْعَبٌ جَدِيْدٌ</span> (Lapangan yang baru)</li>
+                <li>Jika <strong>man'ut muannats</strong>, maka <strong>na'ut juga harus muannats</strong>.<br>
+                    Contoh: <span class="arabic-font">مَكْتَبَةٌ جَدِيْدَةٌ</span> (Perpustakaan yang baru)</li>
+                <li>Na'ut yang menjadi khabar harus berharakat akhir <strong>dhommah (marfu')</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- D. Dzaraf Makan -->
+        <h2>D. Dzaraf Makan (Keterangan Tempat)</h2>
+        <p>Dzaraf makan adalah kata keterangan yang menunjukkan <strong>posisi atau letak</strong> suatu benda. Setelah dzaraf makan, kata berikutnya harus berharakat <strong>kasrah</strong>.</p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bahasa Arab</th>
+                        <th>Latin</th>
+                        <th>Arti</th>
+                        <th>Contoh</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="arabic-col">فِيْ</td>
+                        <td>Fi</td>
+                        <td>Di dalam</td>
+                        <td class="arabic-font">فِي الفَصْلِ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">عَلَى</td>
+                        <td>'Ala</td>
+                        <td>Di atas</td>
+                        <td class="arabic-font">عَلَى الطَّاوِلَةِ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">أَمَامَ</td>
+                        <td>Amama</td>
+                        <td>Di depan</td>
+                        <td class="arabic-font">أَمَامَ المَكْتَبَةِ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">خَلْفَ</td>
+                        <td>Khalfa</td>
+                        <td>Di belakang</td>
+                        <td class="arabic-font">خَلْفَ المَسْجِدِ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">بَيْنَ</td>
+                        <td>Baina</td>
+                        <td>Di antara</td>
+                        <td class="arabic-font">بَيْنَ المَسْجِدِ وَالمَعْمَلِ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">إِلَى</td>
+                        <td>Ila</td>
+                        <td>Ke / menuju</td>
+                        <td class="arabic-font">إِلَى المَدْرَسَةِ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">عِنْدَ</td>
+                        <td>'Inda</td>
+                        <td>Di sisi / di dekat</td>
+                        <td class="arabic-font">عِنْدَ المَلْعَبِ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">جَانِبَ</td>
+                        <td>Janiba</td>
+                        <td>Di samping</td>
+                        <td class="arabic-font">جَانِبَ الحَدِيْقَةِ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="highlight-box warning">
+            <h4>⚠️ Kaidah Penting Dzaraf Makan</h4>
+            <ul>
+                <li>Setiap kata yang berada setelah dzaraf makan, huruf akhirnya <strong>harus dibaca kasrah</strong>.</li>
+                <li>Contoh benar: <span class="arabic-font">أَمَامَ المَكْتَبَةِ</span> (Di depan perpustakaan) ✅</li>
+                <li>Contoh salah: <span class="arabic-font">أَمَامَ المَكْتَبَةُ</span> ❌ (seharusnya kasrah, bukan dhommah)</li>
+                <li>Susunan <strong>Mubtada' (Isyarah) + Khabar (Dzaraf Makan)</strong> <strong>TIDAK HARUS</strong> ada kesesuaian mudzakkar/muannats antara mubtada' dan khabar.</li>
+            </ul>
+        </div>
+
+        <!-- E. Kata Tanya Tambahan -->
+        <h2>E. Kata Tanya Tambahan</h2>
+        <p>Di bab ini, kita mempelajari tambahan kata tanya yang berkaitan dengan posisi dan lokasi:</p>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bahasa Arab</th>
+                        <th>Latin</th>
+                        <th>Arti</th>
+                        <th>Contoh Jawaban</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="arabic-col">أَيْنَ</td>
+                        <td>Ayna</td>
+                        <td>Di mana</td>
+                        <td class="arabic-font">فِي الفَصْلِ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">مِنْ أَيْنَ</td>
+                        <td>Min Ayna</td>
+                        <td>Dari mana</td>
+                        <td class="arabic-font">مِنَ المَكْتَبَةِ</td>
+                    </tr>
+                    <tr>
+                        <td class="arabic-col">إِلَى أَيْنَ</td>
+                        <td>Ila Ayna</td>
+                        <td>Ke mana</td>
+                        <td class="arabic-font">إِلَى المَسْجِدِ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- F. Struktur Kalimat -->
+        <h2>F. Struktur Kalimat: Mubtada' + Khabar</h2>
+        <p>Pada bab ini, kita mempelajari dua bentuk susunan kalimat:</p>
+
+        <h3>1. Mubtada' (Isyarah) + Khabar dari Kata Sifat (Na'ut)</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kalimat Arab</th>
+                        <th>Arti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="arabic-col">هٰذَا المَرْحَضُ نَظِيْفٌ</td>
+                        <td>Kamar mandi ini bersih</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="arabic-col">هٰذِهِ الحَدِيْقَةُ وَاسِعَةٌ</td>
+                        <td>Kebun ini luas</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="arabic-col">ذٰلِكَ المَصَفُّ جَدِيْدٌ</td>
+                        <td>Kantin itu baru</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="arabic-col">تِلْكَ المَكْتَبَةُ كَبِيْرَةٌ</td>
+                        <td>Perpustakaan itu besar</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>2. Mubtada' (Isyarah) + Khabar dari Dzaraf Makan</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kalimat Arab</th>
+                        <th>Arti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="arabic-col">هٰذَا المِخْزَنُ فِي المَكْتَبِ</td>
+                        <td>Gudang ini ada di kantor</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="arabic-col">هٰذِهِ القَاعَةُ عَلَى المَكْتَبَةِ</td>
+                        <td>Aula ini ada di atas perpustakaan</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="arabic-col">ذٰلِكَ المَلْعَبُ أَمَامَ المَعْمَلِ</td>
+                        <td>Lapangan itu ada di depan laboratorium</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="arabic-col">تِلْكَ الغُرْفَةُ بَيْنَ المَسْجِدِ وَالمَأْهَدِ</td>
+                        <td>Ruangan itu ada di antara masjid dan ma'had</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- G. Contoh Percakapan -->
+        <h2>G. Contoh Percakapan (الحوار)</h2>
+        <p>Perhatikan dialog berikut tentang tanya-jawab lokasi fasilitas madrasah:</p>
+
+        <div class="dialog-container">
+            <div class="dialog-bubble left">
+                <div class="speaker">Ustadz:</div>
+                <div class="arabic-font">أَيْنَ المَكْتَبَةُ؟</div>
+                <div class="translation">Di mana perpustakaan?</div>
+            </div>
+            <div class="dialog-bubble right">
+                <div class="speaker">Siswa:</div>
+                <div class="arabic-font">المَكْتَبَةُ فِي الطَّابِقِ الأَوَّلِ</div>
+                <div class="translation">Perpustakaan ada di lantai satu</div>
+            </div>
+            <div class="dialog-bubble left">
+                <div class="speaker">Ustadz:</div>
+                <div class="arabic-font">هَلْ هٰذَا مَعْمَلٌ؟</div>
+                <div class="translation">Apakah ini laboratorium?</div>
+            </div>
+            <div class="dialog-bubble right">
+                <div class="speaker">Siswa:</div>
+                <div class="arabic-font">نَعَمْ، هٰذَا مَعْمَلُ العُلُومِ</div>
+                <div class="translation">Ya, ini laboratorium sains</div>
+            </div>
+            <div class="dialog-bubble left">
+                <div class="speaker">Ustadz:</div>
+                <div class="arabic-font">أَيْنَ المَلْعَبُ الرِّيَاضِيُّ؟</div>
+                <div class="translation">Di mana lapangan olahraga?</div>
+            </div>
+            <div class="dialog-bubble right">
+                <div class="speaker">Siswa:</div>
+                <div class="arabic-font">المَلْعَبُ أَمَامَ المَسْجِدِ</div>
+                <div class="translation">Lapangan itu di depan masjid</div>
+            </div>
+        </div>
+
+        <!-- H. Latihan -->
+        <h2>H. Latihan (التدريبات)</h2>
+        <p>Untuk menguji pemahaman Anda, cobalah kerjakan latihan berikut:</p>
+        
+        <h3>Latihan 1: Tentukan 1 kata yang berbeda (dari sisi mudzakkar/muannats)!</h3>
+        <ol>
+            <li>فَصْلٌ - مَكْتَبَةٌ - حَدِيْقَةٌ <br><em>(Jawaban: Fashlun, karena yang lain Muannats)</em></li>
+            <li>كَبِيْرٌ - جَمِيْلٌ - وَاسِعَةٌ <br><em>(Jawaban: Wâsi'atun, karena yang lain Mudzakkar)</em></li>
+            <li>أَمَامَ - فِيْ - كُرْسِيٌّ <br><em>(Jawaban: Kursiyyun, karena yang lain Dzaraf Makan)</em></li>
+        </ol>
+
+        <h3>Latihan 2: Terjemahkan kalimat berikut ke dalam Bahasa Arab!</h3>
+        <ol>
+            <li>Perpustakaan itu besar. <br><em>(Jawaban: تِلْكَ المَكْتَبَةُ كَبِيْرَةٌ)</em></li>
+            <li>Lapangan itu di depan masjid. <br><em>(Jawaban: المَلْعَبُ أَمَامَ المَسْجِدِ)</em></li>
+            <li>Kamar mandi ini bersih. <br><em>(Jawaban: هٰذَا المَرْحَضُ نَظِيْفٌ)</em></li>
+            <li>Di mana kantin? <br><em>(Jawaban: أَيْنَ المَصَفُّ؟)</em></li>
+        </ol>
+
+        <!-- Poin Penting -->
+        <div class="exam-tips">
+            <h3>🎯 Poin Penting untuk Diingat</h3>
+            <ul>
+                <li>Hafalkan kosakata fasilitas madrasah dan bagiannya (lantai, tangga, pintu, jendela).</li>
+                <li>Pahami pasangan kata sifat (na'ut) mudzakkar dan muannats.</li>
+                <li>Ingat kaidah: <strong>Na'ut harus sesuai dengan Man'ut</strong> dalam hal mudzakkar/muannats.</li>
+                <li>Kuasai 8 dzaraf makan utama: fi, 'ala, amama, khalfa, bain, ila, 'inda, janiba.</li>
+                <li>Setelah dzaraf makan, kata berikutnya <strong>harus berharakat kasrah</strong>.</li>
+                <li>Pahami perbedaan struktur: Mubtada' + Na'ut (harus sesuai gender) VS Mubtada' + Dzaraf Makan (tidak harus sesuai gender).</li>
+                <li>Kuasai kata tanya tambahan: ayna (di mana), ila ayna (ke mana).</li>
+            </ul>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <div class="page-header" style="box-shadow: 0 -2px 10px rgba(0,0,0,0.05); position: relative;">
+        <div class="top-nav">
+            <a href="index.html" class="btn-nav">🏠 Kembali ke Beranda</a>
+            <a href="uji-formatif-2.html" class="btn-nav btn-accent">✍️ Uji Formatif Bab 2</a>
+            <a href="3.html" class="btn-nav">Bab Selanjutnya →</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>المواد الدراسية للغة العربية</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8; line-height: 1.6;">
+                    Buku ajar Bahasa Arab untuk siswa MTs Kelas VII. 
+                    Diterbitkan oleh MTsN 6 Agam.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak</h4>
+                <a href="mailto:nightiangel.girl@gmail.com">nightiangel.girl@gmail.com</a>
+                <a href="#">MTsN 6 Agam</a>
+                <a href="#">Sumatera Barat, Indonesia</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <strong>Elmira Apsuzar</strong> - MTsN 6 Agam. Hak Cipta Dilindungi Undang-Undang.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

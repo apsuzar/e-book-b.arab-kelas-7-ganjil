@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 2 - Al-Marafiq Al-Madrasiyyah | المواد الدراسية للغة العربية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0d7377;
+            --primary-dark: #095456;
+            --accent: #d4a017;
+            --accent-light: #f4c430;
+            --dark: #1a3a3a;
+            --light: #f8f9f7;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+            padding-bottom: 3rem;
+        }
+        .arabic-font {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            font-size: 1.5em;
+            color: var(--primary-dark);
+        }
+
+        /* Header */
+        .page-header {
+            background: var(--white);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0.8rem;
+        }
+        .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .top-nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-nav {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            cursor: pointer;
+        }
+        .btn-nav:hover { background: var(--primary); color: var(--white); }
+        .btn-nav.btn-accent {
+            background: var(--accent);
+            color: var(--dark);
+            border-color: var(--accent);
+            box-shadow: 0 4px 10px rgba(212, 160, 23, 0.3);
+        }
+        .btn-nav.btn-accent:hover {
+            background: var(--accent-light);
+            border-color: var(--accent-light);
+        }
+
+        /* Quiz Title */
+        .quiz-title-section {
+            text-align: center;
+            padding: 3rem 5% 2rem;
+            background: linear-gradient(135deg, rgba(13,115,119,0.08) 0%, rgba(212,160,23,0.08) 100%);
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .quiz-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.4rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .quiz-title-section h1 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+        .quiz-title-section .arabic-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .quiz-title-section p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 5%;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .stat-card {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .stat-card .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .stat-card.correct .stat-number { color: var(--success); }
+        .stat-card.wrong .stat-number { color: var(--danger); }
+        .stat-card .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+        .question-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border-left: 5px solid var(--primary);
+        }
+        .question-card.answered-correct {
+            border-left-color: var(--success);
+            background: #f1f8f4;
+        }
+        .question-card.answered-wrong {
+            border-left-color: var(--danger);
+            background: #fef1f2;
+        }
+        .question-number {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .question-text {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        .question-text .arabic-font {
+            display: block;
+            font-size: 1.8rem;
+            margin: 0.5rem 0;
+            color: var(--primary-dark);
+            text-align: right;
+            direction: rtl;
+        }
+
+        /* Options */
+        .options {
+            display: grid;
+            gap: 0.8rem;
+        }
+        .option {
+            background: var(--light);
+            border: 2px solid #e0e0e0;
+            padding: 1rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            background: #e0f2f1;
+            transform: translateX(5px);
+        }
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--white);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .option.correct {
+            background: #d4edda;
+            border-color: var(--success);
+            color: var(--success);
+        }
+        .option.correct .option-letter {
+            background: var(--success);
+            color: var(--white);
+            border-color: var(--success);
+        }
+        .option.wrong {
+            background: #f8d7da;
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        .option.wrong .option-letter {
+            background: var(--danger);
+            color: var(--white);
+            border-color: var(--danger);
+        }
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .option .arabic-font {
+            font-size: 1.3em;
+            margin: 0;
+        }
+
+        /* Feedback */
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 10px;
+            display: none;
+            animation: slideIn 0.4s ease;
+        }
+        .feedback.show { display: block; }
+        .feedback.correct {
+            background: #d4edda;
+            border-left: 4px solid var(--success);
+            color: #155724;
+        }
+        .feedback.wrong {
+            background: #f8d7da;
+            border-left: 4px solid var(--danger);
+            color: #721c24;
+        }
+        .feedback-title {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .feedback-explanation {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .feedback-explanation .arabic-font {
+            display: inline;
+            font-size: 1.2em;
+            color: var(--primary-dark);
+            direction: ltr;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Result Section */
+        .result-section {
+            display: none;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 20px;
+            text-align: center;
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(13, 115, 119, 0.3);
+        }
+        .result-section.show { display: block; animation: slideIn 0.6s ease; }
+        .result-icon { font-size: 5rem; margin-bottom: 1rem; }
+        .result-title { font-size: 2rem; margin-bottom: 0.5rem; color: var(--accent-light); }
+        .result-score {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            color: var(--accent-light);
+        }
+        .result-message { font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.95; }
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .result-btn {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--white);
+            color: var(--white);
+            background: transparent;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .result-btn:hover { background: var(--white); color: var(--primary-dark); }
+        .result-btn.primary {
+            background: var(--accent);
+            color: var(--dark);
+            border-color: var(--accent);
+        }
+        .result-btn.primary:hover {
+            background: var(--accent-light);
+            border-color: var(--accent-light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 3rem;
+        }
+        footer p { margin: 0.3rem 0; opacity: 0.9; }
+        footer .arabic-font { color: var(--accent-light); font-size: 1.2rem; direction: ltr; }
+
+        @media (max-width: 768px) {
+            .quiz-title-section h1 { font-size: 1.5rem; }
+            .quiz-title-section .arabic-title { font-size: 2rem; }
+            .question-card { padding: 1.5rem; }
+            .question-text { font-size: 1rem; }
+            .question-text .arabic-font { font-size: 1.5rem; }
+            .option { padding: 0.8rem 1rem; font-size: 0.95rem; }
+            .result-score { font-size: 3rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="page-header">
+        <nav class="breadcrumb">
+            <a href="index.html">المواد الدراسية للغة العربية</a> | 
+            <a href="2.html">Bab 2</a> | 
+            <span>Uji Formatif</span>
+        </nav>
+        <div class="top-nav">
+            <a href="2.html" class="btn-nav">← Kembali ke Materi</a>
+            <a href="index.html" class="btn-nav">🏠 Beranda</a>
+            <a href="3.html" class="btn-nav btn-accent">Bab Selanjutnya →</a>
+        </div>
+    </header>
+
+    <!-- Quiz Title -->
+    <section class="quiz-title-section">
+        <span class="quiz-badge">📝 UJI FORMATIF</span>
+        <div class="arabic-title">المرافق المدرسية</div>
+        <h1>Uji Formatif Bab 2 — Al-Marafiq Al-Madrasiyyah</h1>
+        <p>Uji pemahaman Anda tentang kosakata fasilitas madrasah, kata sifat (na'ut), dan keterangan tempat (dzaraf makan). Jawab 15 soal berikut dengan seksama!</p>
+    </section>
+
+    <!-- Progress Section -->
+    <div class="progress-section">
+        <div class="progress-info">
+            <span>Progress: <strong id="progress-text">0 / 15</strong></span>
+            <span>Skor: <strong id="score-text">0</strong></span>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="stat-answered">0</div>
+                <div class="stat-label">Dijawab</div>
+            </div>
+            <div class="stat-card correct">
+                <div class="stat-number" id="stat-correct">0</div>
+                <div class="stat-label">Benar</div>
+            </div>
+            <div class="stat-card wrong">
+                <div class="stat-number" id="stat-wrong">0</div>
+                <div class="stat-label">Salah</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Container -->
+    <div class="quiz-container" id="quiz-container"></div>
+
+    <!-- Result Section -->
+    <div class="result-section" id="result-section">
+        <div class="result-icon" id="result-icon">🎉</div>
+        <h2 class="result-title" id="result-title">Selesai!</h2>
+        <div class="result-score" id="result-score">0 / 15</div>
+        <p class="result-message" id="result-message">Terus semangat belajar bahasa Arab!</p>
+        <div class="result-actions">
+            <button class="result-btn" onclick="location.reload()">🔄 Coba Lagi</button>
+            <a href="3.html" class="result-btn primary">Lanjut ke Bab 3 →</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p class="arabic-font">المواد الدراسية للغة العربية</p>
+        <p><strong>© 2026 Elmira Apsuzar</strong> — MTsN 6 Agam</p>
+        <p style="font-size: 0.85rem; opacity: 0.7; margin-top: 0.5rem;">
+            Hak Cipta Dilindungi • Dibuat untuk kepentingan pendidikan
+        </p>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                question: "Apa arti dari kata <span class='arabic-font'>مَكْتَبَةٌ</span>?",
+                options: ["Ruang Kelas", "Perpustakaan", "Laboratorium", "Kantin"],
+                correct: 1,
+                explanation: "<span class='arabic-font'>مَكْتَبَةٌ</span> (Maktabatun) artinya <strong>Perpustakaan</strong>. Kata ini termasuk muannats karena berakhiran ta' marbuthah (ة)."
+            },
+            {
+                question: "Kata sifat (na'ut) yang merupakan bentuk <strong>muannats</strong> dari 'besar' (kabîr) adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>كَبِيْرٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>كَبِيْرَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>صَغِيْرٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>صَغِيْرَةٌ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>كَبِيْرَةٌ</span> (Kabîratun) adalah bentuk muannats dari <span class='arabic-font'>كَبِيْرٌ</span> (Kabîrun). Ciri muannats adalah adanya ta' marbuthah (ة) di akhir kata."
+            },
+            {
+                question: "Kata <span class='arabic-font'>أَمَامَ</span> (amama) artinya...",
+                options: ["Di dalam", "Di atas", "Di depan", "Di belakang"],
+                correct: 2,
+                explanation: "<span class='arabic-font'>أَمَامَ</span> (Amama) artinya <strong>Di depan</strong>. Ini termasuk dzaraf makan yang menunjukkan posisi."
+            },
+            {
+                question: "Lengkapi kalimat: <span class='arabic-font'>هٰذِهِ المَكْتَبَةُ ...</span> (Perpustakaan ini besar)",
+                options: [
+                    {text: "<span class='arabic-font'>كَبِيْرٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>كَبِيْرَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>جَدِيْدٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>نَظِيْفٌ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "Karena <span class='arabic-font'>المَكْتَبَةُ</span> adalah benda muannats (perempuan), maka kata sifatnya juga harus muannats, yaitu <span class='arabic-font'>كَبِيْرَةٌ</span>."
+            },
+            {
+                question: "Manakah kalimat yang <strong>BENAR</strong> secara tata bahasa?",
+                options: [
+                    {text: "<span class='arabic-font'>هٰذَا المَلْعَبُ جَدِيْدَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذَا المَلْعَبُ جَدِيْدٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذِهِ المَلْعَبُ جَدِيْدٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>تِلْكَ المَلْعَبُ جَدِيْدٌ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>هٰذَا المَلْعَبُ جَدِيْدٌ</span> benar karena <span class='arabic-font'>المَلْعَبُ</span> (lapangan) adalah mudzakkar, sehingga menggunakan <span class='arabic-font'>هٰذَا</span> dan <span class='arabic-font'>جَدِيْدٌ</span> (mudzakkar juga)."
+            },
+            {
+                question: "Apa arti dari <span class='arabic-font'>أَيْنَ المَصَفُّ؟</span>?",
+                options: ["Di mana kantin?", "Ke mana kantin?", "Dari mana kantin?", "Apakah ini kantin?"],
+                correct: 0,
+                explanation: "<span class='arabic-font'>أَيْنَ</span> (Ayna) artinya <strong>Di mana</strong>, digunakan untuk menanyakan posisi/letak benda. <span class='arabic-font'>المَصَفُّ</span> artinya kantin."
+            },
+            {
+                question: "Setelah dzaraf makan (keterangan tempat), kata berikutnya harus berharakat...",
+                options: ["Dhommah (ـُ)", "Kasrah (ـِ)", "Fathah (ـَ)", "Sukun (ـْ)"],
+                correct: 1,
+                explanation: "Kaidah penting: Setiap kata yang berada setelah dzaraf makan (fi, 'ala, amama, khalfa, bain, dll), huruf akhirnya <strong>harus dibaca kasrah</strong>. Contoh: <span class='arabic-font'>أَمَامَ المَكْتَبَةِ</span>."
+            },
+            {
+                question: "Lengkapi kalimat: <span class='arabic-font'>المَلْعَبُ ... المَسْجِدِ</span> (Lapangan itu di depan masjid)",
+                options: [
+                    {text: "<span class='arabic-font'>فِيْ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>عَلَى</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَمَامَ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>خَلْفَ</span>", arabic: true}
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>أَمَامَ</span> (amama) artinya 'di depan'. Kalimat lengkapnya: <span class='arabic-font'>المَلْعَبُ أَمَامَ المَسْجِدِ</span>."
+            },
+            {
+                question: "Kata <span class='arabic-font'>مَرْحَضٌ</span> artinya...",
+                options: ["Masjid", "Kantin", "Toilet/Kamar Mandi", "Lapangan"],
+                correct: 2,
+                explanation: "<span class='arabic-font'>مَرْحَضٌ</span> (Marhadhun) artinya <strong>Toilet/Kamar Mandi</strong>."
+            },
+            {
+                question: "Lawan kata dari <span class='arabic-font'>نَظِيْفٌ</span> (bersih) adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>جَمِيْلٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>وَسِخٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>كَبِيْرٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>جَدِيْدٌ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>وَسِخٌ</span> (wasikhun) artinya <strong>kotor</strong>, merupakan lawan dari <span class='arabic-font'>نَظِيْفٌ</span> (nadhîfun = bersih)."
+            },
+            {
+                question: "Kata <span class='arabic-font'>بَيْنَ</span> (baina) artinya...",
+                options: ["Di dalam", "Di atas", "Di antara", "Di samping"],
+                correct: 2,
+                explanation: "<span class='arabic-font'>بَيْنَ</span> (Baina) artinya <strong>Di antara</strong>. Biasanya digunakan dengan struktur: baina X wa Y (di antara X dan Y)."
+            },
+            {
+                question: "Terjemahan yang tepat untuk 'Kamar mandi ini bersih' adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>هٰذَا المَرْحَضُ نَظِيْفٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذِهِ المَرْحَضُ نَظِيْفَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>ذٰلِكَ المَرْحَضُ نَظِيْفٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذَا المَرْحَضُ نَظِيْفَةٌ</span>", arabic: true}
+                ],
+                correct: 0,
+                explanation: "<span class='arabic-font'>هٰذَا المَرْحَضُ نَظِيْفٌ</span> benar karena <span class='arabic-font'>المَرْحَضُ</span> adalah mudzakkar, sehingga menggunakan <span class='arabic-font'>هٰذَا</span> dan <span class='arabic-font'>نَظِيْفٌ</span> (mudzakkar)."
+            },
+            {
+                question: "Kata tanya <span class='arabic-font'>إِلَى أَيْنَ</span> artinya...",
+                options: ["Di mana", "Dari mana", "Ke mana", "Di antara"],
+                correct: 2,
+                explanation: "<span class='arabic-font'>إِلَى أَيْنَ</span> (Ila ayna) artinya <strong>Ke mana</strong>. Contoh jawaban: <span class='arabic-font'>إِلَى المَسْجِدِ</span> (Ke masjid)."
+            },
+            {
+                question: "Manakah yang <strong>BUKAN</strong> termasuk dzaraf makan (keterangan tempat)?",
+                options: [
+                    {text: "<span class='arabic-font'>فِيْ</span> (di dalam)", arabic: true},
+                    {text: "<span class='arabic-font'>أَمَامَ</span> (di depan)", arabic: true},
+                    {text: "<span class='arabic-font'>كَبِيْرٌ</span> (besar)", arabic: true},
+                    {text: "<span class='arabic-font'>خَلْفَ</span> (di belakang)", arabic: true}
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>كَبِيْرٌ</span> (kabîrun = besar) adalah <strong>kata sifat (na'ut)</strong>, bukan dzaraf makan. Sedangkan fi, amama, khalfa termasuk dzaraf makan."
+            },
+            {
+                question: "Dalam susunan Mubtada' (Isyarah) + Khabar dari <strong>Dzaraf Makan</strong>, apakah harus ada kesesuaian mudzakkar/muannats?",
+                options: [
+                    "Ya, harus selalu sesuai",
+                    "Tidak harus sesuai",
+                    "Hanya jika mubtada' muannats",
+                    "Hanya jika khabar mudzakkar"
+                ],
+                correct: 1,
+                explanation: "Kaidah khusus: Pada susunan <strong>Mubtada' + Khabar dari Dzaraf Makan</strong>, <strong>TIDAK HARUS</strong> ada kesesuaian mudzakkar/muannats. Berbeda dengan susunan Mubtada' + Khabar dari Na'ut yang WAJIB sesuai."
+            }
+        ];
+
+        let currentAnswered = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `question-${index}`;
+                
+                let optionsHTML = '';
+                const letters = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, optIndex) => {
+                    const optText = typeof opt === 'object' ? opt.text : opt;
+                    optionsHTML += `
+                        <div class="option" onclick="selectAnswer(${index}, ${optIndex})" data-index="${optIndex}">
+                            <span class="option-letter">${letters[optIndex]}</span>
+                            <span>${optText}</span>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <span class="question-number">Soal ${index + 1}</span>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    <div class="feedback" id="feedback-${index}"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectAnswer(questionIndex, optionIndex) {
+            const card = document.getElementById(`question-${questionIndex}`);
+            if (card.classList.contains('answered-correct') || card.classList.contains('answered-wrong')) {
+                return;
+            }
+
+            const q = questions[questionIndex];
+            const options = card.querySelectorAll('.option');
+            const feedback = document.getElementById(`feedback-${questionIndex}`);
+
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            if (optionIndex === q.correct) {
+                options[optionIndex].classList.add('correct');
+                card.classList.add('answered-correct');
+                correctCount++;
+                feedback.className = 'feedback correct show';
+                feedback.innerHTML = `
+                    <div class="feedback-title">✅ Benar! Mumtaz!</div>
+                    <div class="feedback-explanation">${q.explanation}</div>
+                `;
+            } else {
+                options[optionIndex].classList.add('wrong');
+                options[q.correct].classList.add('correct');
+                card.classList.add('answered-wrong');
+                wrongCount++;
+                feedback.className = 'feedback wrong show';
+                feedback.innerHTML = `
+                    <div class="feedback-title">❌ Kurang Tepat</div>
+                    <div class="feedback-explanation">${q.explanation}</div>
+                `;
+            }
+
+            currentAnswered++;
+            updateProgress();
+
+            if (currentAnswered === questions.length) {
+                setTimeout(showResult, 1000);
+            }
+
+            feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function updateProgress() {
+            const percentage = (currentAnswered / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').textContent = `${currentAnswered} / ${questions.length}`;
+            document.getElementById('score-text').textContent = correctCount;
+            document.getElementById('stat-answered').textContent = currentAnswered;
+            document.getElementById('stat-correct').textContent = correctCount;
+            document.getElementById('stat-wrong').textContent = wrongCount;
+        }
+
+        function showResult() {
+            const resultSection = document.getElementById('result-section');
+            const percentage = Math.round((correctCount / questions.length) * 100);
+            
+            let icon, title, message;
+            if (percentage === 100) {
+                icon = '🏆';
+                title = 'Masya Allah, Sempurna!';
+                message = 'Anda menguasai materi Al-Marafiq Al-Madrasiyyah dengan sangat baik!';
+            } else if (percentage >= 80) {
+                icon = '🎉';
+                title = 'Excellent! Mumtaz!';
+                message = 'Pemahaman Anda tentang fasilitas madrasah dan tata bahasa sangat baik!';
+            } else if (percentage >= 60) {
+                icon = '👍';
+                title = 'Jayyid Jiddan!';
+                message = 'Bagus! Pelajari kembali kaidah na\'ut dan dzaraf makan untuk hasil lebih baik.';
+            } else if (percentage >= 40) {
+                icon = '💪';
+                title = 'Jayyid!';
+                message = 'Cukup baik. Coba baca ulang materi Bab 2 dan ulangi kuis ini.';
+            } else {
+                icon = '📚';
+                title = 'Jangan Menyerah!';
+                message = 'Ayo baca kembali materi Bab 2 dengan seksama, terutama kaidah mudzakkar/muannats dan dzaraf makan.';
+            }
+
+            document.getElementById('result-icon').textContent = icon;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-score').textContent = `${correctCount} / ${questions.length} (${percentage}%)`;
+            document.getElementById('result-message').textContent = message;
+            
+            resultSection.classList.add('show');
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        renderQuiz();
+    </script>
+
+</body>
+</html>

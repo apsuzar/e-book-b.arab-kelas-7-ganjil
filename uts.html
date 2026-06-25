@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTS - Ujian Tengah Semester | المواد الدراسية للغة العربية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0d7377;
+            --primary-dark: #095456;
+            --accent: #d4a017;
+            --accent-light: #f4c430;
+            --accent-dark: #b8860b;
+            --dark: #1a3a3a;
+            --light: #f8f9f7;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+            min-height: 100vh;
+        }
+        .arabic-font {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            font-size: 1.5em;
+            color: var(--primary-dark);
+        }
+
+        /* Start Screen */
+        .start-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .start-screen::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .start-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .exam-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .start-card h1 {
+            color: var(--accent-dark);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .start-card .arabic-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        .exam-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .info-item {
+            background: #fff8e1;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+        .info-item .label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .info-item .value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            margin-top: 0.2rem;
+        }
+        .exam-rules {
+            background: #ffebee;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            text-align: left;
+            border-left: 4px solid var(--danger);
+        }
+        .exam-rules h4 {
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .exam-rules ul { padding-left: 1.2rem; }
+        .exam-rules li { 
+            font-size: 0.9rem; 
+            margin-bottom: 0.3rem; 
+            color: #444;
+        }
+        .student-input {
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        .student-input label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        .student-input input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border 0.3s;
+        }
+        .student-input input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .start-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--white);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 160, 23, 0.4);
+            margin-top: 1rem;
+        }
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 160, 23, 0.5);
+        }
+        .start-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Exam Interface */
+        .exam-interface {
+            display: none;
+            min-height: 100vh;
+        }
+        .exam-interface.active { display: block; }
+
+        /* Top Bar */
+        .exam-topbar {
+            background: var(--white);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .exam-title-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .exam-title-bar .icon {
+            background: var(--accent);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        .exam-title-bar h2 {
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        .exam-title-bar p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Timer */
+        .timer-box {
+            background: linear-gradient(135deg, var(--danger) 0%, #c62828 100%);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+        }
+        .timer-box.warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #e65100 100%);
+            animation: pulse 1s infinite;
+        }
+        .timer-box.danger {
+            animation: pulse 0.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Main Layout */
+        .exam-main {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Question Panel */
+        .question-panel {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            min-height: 500px;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .question-badge {
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .question-category {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        .question-text {
+            font-size: 1.15rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+        .question-text .arabic-font {
+            display: block;
+            font-size: 1.8rem;
+            margin: 0.8rem 0;
+            text-align: right;
+            color: var(--primary-dark);
+        }
+
+        .options {
+            display: grid;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        .option {
+            background: var(--light);
+            border: 2px solid #e0e0e0;
+            padding: 1rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1rem;
+        }
+        .option:hover {
+            border-color: var(--accent);
+            background: #fff8e1;
+            transform: translateX(3px);
+        }
+        .option.selected {
+            background: #fff3c4;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.2);
+        }
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--white);
+            border: 2px solid var(--accent);
+            color: var(--accent-dark);
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .option.selected .option-letter {
+            background: var(--accent);
+            color: var(--white);
+        }
+        .option .arabic-font {
+            font-size: 1.3em;
+            margin: 0;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        .nav-btn:hover { background: var(--primary); color: var(--white); }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn.submit {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--white);
+            border-color: var(--accent);
+            box-shadow: 0 4px 10px rgba(212, 160, 23, 0.3);
+        }
+        .nav-btn.submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(212, 160, 23, 0.4);
+        }
+
+        /* Sidebar - Navigator */
+        .sidebar {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+        .navigator {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        .navigator h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .nav-num {
+            aspect-ratio: 1;
+            background: var(--light);
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .nav-num:hover { border-color: var(--accent); }
+        .nav-num.answered {
+            background: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+        .nav-num.current {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.3);
+        }
+        .legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .legend-box {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+        .legend-box.answered { background: var(--accent); }
+        .legend-box.current { background: var(--primary); }
+        .legend-box.unanswered { background: var(--light); border: 2px solid #e0e0e0; }
+
+        .progress-info {
+            background: #fff8e1;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .progress-info .count {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+        .progress-info .label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Result Screen */
+        .result-screen {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+            background: var(--light);
+        }
+        .result-screen.active { display: block; }
+        .result-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .result-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(13, 115, 119, 0.3);
+        }
+        .result-icon { font-size: 5rem; margin-bottom: 1rem; }
+        .result-title {
+            font-size: 2rem;
+            color: var(--accent-light);
+            margin-bottom: 0.5rem;
+        }
+        .result-subtitle {
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+        .result-score-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: inline-block;
+        }
+        .result-score {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            line-height: 1;
+        }
+        .result-score span { font-size: 1.5rem; opacity: 0.7; }
+        .result-predikat {
+            font-size: 1.3rem;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-box {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        .stat-box .stat-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .stat-box .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .stat-box.correct .stat-value { color: var(--success); }
+        .stat-box.wrong .stat-value { color: var(--danger); }
+        .stat-box .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-details {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 2rem;
+        }
+        .result-details h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        .review-item {
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+        .review-item.correct {
+            background: #f1f8f4;
+            border-left-color: var(--success);
+        }
+        .review-item.wrong {
+            background: #fef1f2;
+            border-left-color: var(--danger);
+        }
+        .review-item.unanswered {
+            background: #fff8e1;
+            border-left-color: var(--warning);
+        }
+        .review-item .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .review-item .q-num {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .review-item .status {
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .review-item.correct .status {
+            background: var(--success);
+            color: var(--white);
+        }
+        .review-item.wrong .status {
+            background: var(--danger);
+            color: var(--white);
+        }
+        .review-item.unanswered .status {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        .review-item .q-text {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        .review-item .q-text .arabic-font {
+            display: inline;
+            font-size: 1.2em;
+        }
+        .review-item .answer-info {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        .review-item .answer-info strong {
+            color: var(--dark);
+        }
+        .review-item .explanation {
+            margin-top: 0.8rem;
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .result-btn {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: var(--white);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .result-btn:hover { background: var(--primary); color: var(--white); }
+        .result-btn.primary {
+            background: var(--accent);
+            color: var(--dark);
+            border-color: var(--accent);
+        }
+        .result-btn.primary:hover {
+            background: var(--accent-light);
+            border-color: var(--accent-light);
+        }
+
+        /* Modal Konfirmasi */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .modal h3 { color: var(--dark); margin-bottom: 0.5rem; }
+        .modal p { color: var(--gray); margin-bottom: 1.5rem; }
+        .modal-warning {
+            background: #fff8e1;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #b8860b;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .modal-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        .modal-btn.cancel {
+            background: #e0e0e0;
+            color: var(--dark);
+        }
+        .modal-btn.confirm {
+            background: var(--accent);
+            color: var(--white);
+        }
+        .modal-btn:hover { transform: translateY(-2px); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .exam-main {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            .sidebar {
+                position: relative;
+                top: 0;
+                max-height: none;
+            }
+            .question-panel { padding: 1.5rem; }
+            .exam-topbar { padding: 0.8rem 1rem; }
+            .exam-title-bar h2 { font-size: 0.95rem; }
+            .start-card { padding: 2rem 1.5rem; }
+            .exam-info { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- START SCREEN -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-card">
+            <div class="exam-icon">📋</div>
+            <h1>Ujian Tengah Semester</h1>
+            <div class="arabic-title">اختبار منتصف الفصل الدراسي</div>
+            <p style="color: var(--gray);">Bab 1 (At-Ta'aruf) & Bab 2 (Al-Marafiq Al-Madrasiyyah)</p>
+
+            <div class="exam-info">
+                <div class="info-item">
+                    <div class="label">Jumlah Soal</div>
+                    <div class="value">25 Soal</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Waktu Pengerjaan</div>
+                    <div class="value">60 Menit</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Jenis Soal</div>
+                    <div class="value">Pilihan Ganda</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Passing Grade</div>
+                    <div class="value">70%</div>
+                </div>
+            </div>
+
+            <div class="exam-rules">
+                <h4>⚠️ Petunjuk Pengerjaan</h4>
+                <ul>
+                    <li>Bacalah <em>Basmalah</em> sebelum memulai ujian</li>
+                    <li>Pilih satu jawaban yang paling tepat untuk setiap soal</li>
+                    <li>Anda dapat berpindah antar soal menggunakan navigator</li>
+                    <li>Timer akan berjalan otomatis setelah ujian dimulai</li>
+                    <li>Ujian akan otomatis dikumpulkan saat waktu habis</li>
+                    <li>Pastikan koneksi internet stabil selama ujian</li>
+                </ul>
+            </div>
+
+            <div class="student-input">
+                <label for="studentName">📝 Nama Lengkap:</label>
+                <input type="text" id="studentName" placeholder="Masukkan nama lengkap Anda..." required>
+            </div>
+            <div class="student-input">
+                <label for="studentClass">🏫 Kelas:</label>
+                <input type="text" id="studentClass" placeholder="Contoh: 7A" required>
+            </div>
+
+            <button class="start-btn" id="startBtn" onclick="startExam()">
+                🚀 Mulai Ujian Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- EXAM INTERFACE -->
+    <div class="exam-interface" id="examInterface">
+        <!-- Top Bar -->
+        <div class="exam-topbar">
+            <div class="exam-title-bar">
+                <div class="icon">📋</div>
+                <div>
+                    <h2>UTS Bahasa Arab - Kelas VII</h2>
+                    <p id="studentInfo">Nama: - | Kelas: -</p>
+                </div>
+            </div>
+            <div class="timer-box" id="timerBox">
+                <span>⏰</span>
+                <span id="timerDisplay">60:00</span>
+            </div>
+        </div>
+
+        <!-- Main -->
+        <div class="exam-main">
+            <!-- Question Panel -->
+            <div class="question-panel">
+                <div class="question-header">
+                    <span class="question-badge" id="qBadge">Soal 1 / 25</span>
+                    <span class="question-category" id="qCategory">Bab 1</span>
+                </div>
+                <div class="question-text" id="qText"></div>
+                <div class="options" id="qOptions"></div>
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+                    <button class="nav-btn submit" onclick="confirmSubmit()">📤 Kumpulkan Jawaban</button>
+                    <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="navigator">
+                    <h3>🗂️ Navigator Soal</h3>
+                    <div class="nav-grid" id="navGrid"></div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-box current"></div>
+                            <span>Aktif</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box answered"></div>
+                            <span>Dijawab</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box unanswered"></div>
+                            <span>Belum</span>
+                        </div>
+                    </div>
+                    <div class="progress-info">
+                        <div class="count"><span id="answeredCount">0</span> / 25</div>
+                        <div class="label">Soal Terjawab</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="result-screen" id="resultScreen">
+        <div class="result-container">
+            <div class="result-header">
+                <div class="result-icon" id="resultIcon">🎉</div>
+                <h2 class="result-title" id="resultTitle">Ujian Selesai!</h2>
+                <p class="result-subtitle" id="resultSubtitle">Berikut adalah hasil UTS Anda</p>
+                <div class="result-score-box">
+                    <div class="result-score"><span id="resultScore">0</span><span>/100</span></div>
+                    <div class="result-predikat" id="resultPredikat">-</div>
+                </div>
+            </div>
+
+            <div class="result-stats">
+                <div class="stat-box correct">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="statCorrect">0</div>
+                    <div class="stat-label">Jawaban Benar</div>
+                </div>
+                <div class="stat-box wrong">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-value" id="statWrong">0</div>
+                    <div class="stat-label">Jawaban Salah</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">⏭️</div>
+                    <div class="stat-value" id="statUnanswered">0</div>
+                    <div class="stat-label">Tidak Dijawab</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value" id="statTime">00:00</div>
+                    <div class="stat-label">Waktu Digunakan</div>
+                </div>
+            </div>
+
+            <div class="result-details">
+                <h3>📊 Review Jawaban</h3>
+                <div id="reviewList"></div>
+            </div>
+
+            <div class="result-actions">
+                <button class="result-btn" onclick="window.print()">🖨️ Cetak Hasil</button>
+                <a href="4.html" class="result-btn">← Kembali ke Materi UTS</a>
+                <a href="5.html" class="result-btn primary">Lanjut ke UAS →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-icon">⚠️</div>
+            <h3>Kumpulkan Jawaban?</h3>
+            <p>Pastikan Anda telah memeriksa kembali semua jawaban sebelum mengumpulkan.</p>
+            <div class="modal-warning" id="modalWarning">
+                Anda masih memiliki <strong id="unansweredWarning">0</strong> soal yang belum dijawab.
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" onclick="closeModal()">Periksa Lagi</button>
+                <button class="modal-btn confirm" onclick="submitExam()">Ya, Kumpulkan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============= DATA SOAL UTS (25 SOAL - BAB 1 & 2) =============
+        const questions = [
+            // === BAB 1: AT-TA'ARUF (12 Soal) ===
+            {
+                category: "Bab 1 - Kosakata",
+                question: "Apa arti dari kata <span class='arabic-font'>صَدِيقٌ</span>?",
+                options: ["Sekolah", "Teman", "Nama", "Hobi"],
+                correct: 1,
+                explanation: "<span class='arabic-font'>صَدِيقٌ</span> (Shadîqun) artinya <strong>teman</strong>."
+            },
+            {
+                category: "Bab 1 - Salam",
+                question: "Respons yang tepat untuk <span class='arabic-font'>السَّلَامُ عَلَيْكُمْ</span> adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>صَبَاحُ النُّوْرِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>وَعَلَيْكُمُ السَّلَامُ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَهْلًا وَسَهْلًا</span>", arabic: true},
+                    {text: "<span class='arabic-font'>مَعَ السَّلَامَةِ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "Jawaban salam <span class='arabic-font'>السَّلَامُ عَلَيْكُمْ</span> adalah <span class='arabic-font'>وَعَلَيْكُمُ السَّلَامُ</span>."
+            },
+            {
+                category: "Bab 1 - Dhomir Munfashil",
+                question: "Kata ganti 'mereka (laki-laki)' dalam bahasa Arab adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>هُوَ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هُمْ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هُنَّ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>نَحْنُ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>هُمْ</span> (Hum) artinya <strong>mereka laki-laki</strong>. Sedangkan <span class='arabic-font'>هُنَّ</span> (Hunna) untuk mereka perempuan."
+            },
+            {
+                category: "Bab 1 - Dhomir Munfashil",
+                question: "Kata ganti yang tepat untuk 'kita/kami' adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>أَنَا</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَنْتَ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>نَحْنُ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هُمْ</span>", arabic: true}
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>نَحْنُ</span> (Nahnu) artinya <strong>kami/kita</strong>."
+            },
+            {
+                category: "Bab 1 - Isim Isyarah",
+                question: "Manakah isim isyarah yang tepat untuk <span class='arabic-font'>طَالِبَةٌ</span> (siswi)?",
+                options: [
+                    {text: "<span class='arabic-font'>هٰذَا</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذِهِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>ذٰلِكَ</span> (untuk dekat)", arabic: true},
+                    {text: "<span class='arabic-font'>هُوَ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>طَالِبَةٌ</span> adalah muannats (perempuan), jadi harus menggunakan <span class='arabic-font'>هٰذِهِ</span> (hadzihi)."
+            },
+            {
+                category: "Bab 1 - Kata Tanya",
+                question: "Kata tanya <span class='arabic-font'>كَيْفَ</span> digunakan untuk menanyakan...",
+                options: ["Nama seseorang", "Asal daerah", "Keadaan/kabar", "Jenis benda"],
+                correct: 2,
+                explanation: "<span class='arabic-font'>كَيْفَ</span> (Kaifa) artinya <strong>bagaimana</strong>, digunakan untuk menanyakan keadaan/kabar."
+            },
+            {
+                category: "Bab 1 - Kata Tanya",
+                question: "Pertanyaan <span class='arabic-font'>هَلْ أَنْتَ طَالِبٌ؟</span> dijawab dengan...",
+                options: ["Menyebutkan nama", "Ya (نَعَمْ) atau Tidak (لَا)", "Menyebutkan asal", "Menyebutkan umur"],
+                correct: 1,
+                explanation: "<span class='arabic-font'>هَلْ</span> (Hal) adalah kata tanya yang jawabannya <strong>Ya atau Tidak</strong>."
+            },
+            {
+                category: "Bab 1 - Mubtada' Khabar",
+                question: "Dalam kalimat <span class='arabic-font'>هِيَ طَالِبَةٌ</span>, kata <span class='arabic-font'>هِيَ</span> berkedudukan sebagai...",
+                options: ["Khabar", "Mubtada'", "Na'ut", "Dzaraf"],
+                correct: 1,
+                explanation: "<span class='arabic-font'>هِيَ</span> adalah <strong>Mubtada'</strong> (subjek) karena berada di awal kalimat. <span class='arabic-font'>طَالِبَةٌ</span> adalah Khabar (predikat)."
+            },
+            {
+                category: "Bab 1 - Mubtada' Khabar",
+                question: "Manakah kalimat yang <strong>BENAR</strong> secara tata bahasa?",
+                options: [
+                    {text: "<span class='arabic-font'>هُوَ طَالِبَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هِيَ طَالِبٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَنَا طَالِبٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>نَحْنُ طَالِبٌ</span>", arabic: true}
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>أَنَا طَالِبٌ</span> benar karena Mubtada' dan Khabar sama-sama mudzakkar. Yang lain tidak sesuai mudzakkar/muannats."
+            },
+            {
+                category: "Bab 1 - Dialog",
+                question: "Lengkapi dialog: <br>Ahmad: <span class='arabic-font'>مَا اسْمُكَ؟</span><br>Faruq: <span class='arabic-font'>...</span>",
+                options: [
+                    {text: "<span class='arabic-font'>أَنَا مِنْ مَالَانغ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>اِسْمِي فَارُوْقٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>كَيْفَ حَالُكَ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَنَا بِخَيْرٍ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "Pertanyaan <span class='arabic-font'>مَا اسْمُكَ؟</span> (Siapa namamu?) dijawab dengan <span class='arabic-font'>اِسْمِي...</span> (Namaku...)."
+            },
+            {
+                category: "Bab 1 - Dialog",
+                question: "Respons untuk <span class='arabic-font'>كَيْفَ حَالُكَ؟</span> adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>اِسْمِي أَحْمَدُ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَنَا مِنْ بُوكِيتِنْغِي</span>", arabic: true},
+                    {text: "<span class='arabic-font'>بِخَيْرٍ، الحَمْدُ لِلَّهِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَهْلًا وَسَهْلًا</span>", arabic: true}
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>بِخَيْرٍ، الحَمْدُ لِلَّهِ</span> (Baik, Alhamdulillah) adalah jawaban standar untuk pertanyaan kabar."
+            },
+            {
+                category: "Bab 1 - Terjemahan",
+                question: "Terjemahan yang tepat untuk 'Saya dari Bukittinggi' adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>أَنَا مِنْ بُوكِيتِنْغِي</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَنَا طَالِبٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>اِسْمِي بُوكِيتِنْغِي</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذَا بُوكِيتِنْغِي</span>", arabic: true}
+                ],
+                correct: 0,
+                explanation: "Pola kalimatnya: <span class='arabic-font'>أَنَا مِنْ</span> + nama tempat. Artinya 'Saya dari...'."
+            },
+
+            // === BAB 2: AL-MARAFIQ AL-MADRASIYYAH (13 Soal) ===
+            {
+                category: "Bab 2 - Kosakata",
+                question: "Kata <span class='arabic-font'>مَسْجِدٌ</span> termasuk jenis...",
+                options: ["Muannats (perempuan)", "Mudzakkar (laki-laki)", "Jamak", "Dual"],
+                correct: 1,
+                explanation: "<span class='arabic-font'>مَسْجِدٌ</span> (Masjidun) adalah <strong>mudzakkar</strong> karena tidak berakhiran ta' marbuthah (ة)."
+            },
+            {
+                category: "Bab 2 - Kosakata",
+                question: "Manakah yang <strong>BUKAN</strong> termasuk fasilitas madrasah?",
+                options: [
+                    {text: "<span class='arabic-font'>مَكْتَبَةٌ</span> (perpustakaan)", arabic: true},
+                    {text: "<span class='arabic-font'>مَلْعَبٌ</span> (lapangan)", arabic: true},
+                    {text: "<span class='arabic-font'>قَلَمٌ</span> (pulpen)", arabic: true},
+                    {text: "<span class='arabic-font'>حَدِيْقَةٌ</span> (taman)", arabic: true}
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>قَلَمٌ</span> (pulpen) adalah <strong>alat tulis</strong>, bukan fasilitas madrasah. Ini akan dipelajari di Bab 3."
+            },
+            {
+                category: "Bab 2 - Kata Sifat",
+                question: "Bentuk muannats dari kata sifat <span class='arabic-font'>جَدِيْدٌ</span> (baru) adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>جَدِيْدٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>جَدِيْدَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>جُدُدٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>قَدِيْمٌ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "Bentuk muannats dari <span class='arabic-font'>جَدِيْدٌ</span> adalah <span class='arabic-font'>جَدِيْدَةٌ</span> dengan menambahkan ta' marbuthah (ة)."
+            },
+            {
+                category: "Bab 2 - Kata Sifat",
+                question: "Lawan kata dari <span class='arabic-font'>وَاسِعٌ</span> (luas) adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>كَبِيْرٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>ضَيِّقٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>صَغِيْرٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>طَوِيْلٌ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>ضَيِّقٌ</span> (Dhayyiqun) artinya <strong>sempit</strong>, lawan dari <span class='arabic-font'>وَاسِعٌ</span> (luas)."
+            },
+            {
+                category: "Bab 2 - Na'ut Man'ut",
+                question: "Lengkapi kalimat: <span class='arabic-font'>هٰذِهِ المَكْتَبَةُ ...</span> (Perpustakaan ini bersih)",
+                options: [
+                    {text: "<span class='arabic-font'>نَظِيْفٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>نَظِيْفَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>نَظِيْفُوْنَ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>نَظِيْفَاتٌ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>المَكْتَبَةُ</span> adalah muannats, maka na'ut (kata sifat) juga harus muannats: <span class='arabic-font'>نَظِيْفَةٌ</span>."
+            },
+            {
+                category: "Bab 2 - Dzaraf Makan",
+                question: "Kata <span class='arabic-font'>خَلْفَ</span> (khalfa) artinya...",
+                options: ["Di depan", "Di belakang", "Di dalam", "Di samping"],
+                correct: 1,
+                explanation: "<span class='arabic-font'>خَلْفَ</span> (Khalfa) artinya <strong>di belakang</strong>. Lawan dari <span class='arabic-font'>أَمَامَ</span> (di depan)."
+            },
+            {
+                category: "Bab 2 - Dzaraf Makan",
+                question: "Setelah dzaraf makan, kata berikutnya harus berharakat akhir...",
+                options: ["Dhommah (ـُ)", "Fathah (ـَ)", "Kasrah (ـِ)", "Sukun (ـْ)"],
+                correct: 2,
+                explanation: "Kaidah penting: Setiap kata setelah dzaraf makan (fi, 'ala, amama, khalfa, dll) <strong>harus berharakat kasrah</strong>."
+            },
+            {
+                category: "Bab 2 - Dzaraf Makan",
+                question: "Manakah kalimat yang <strong>BENAR</strong> secara tata bahasa?",
+                options: [
+                    {text: "<span class='arabic-font'>المَلْعَبُ أَمَامَ المَسْجِدُ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَلْعَبُ أَمَامَ المَسْجِدِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَلْعَبُ أَمَامٌ المَسْجِدِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَلْعَبُ أَمَامُ المَسْجِدُ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>المَسْجِدِ</span> harus berharakat <strong>kasrah</strong> karena berada setelah dzaraf makan <span class='arabic-font'>أَمَامَ</span>."
+            },
+            {
+                category: "Bab 2 - Struktur Kalimat",
+                question: "Terjemahan dari <span class='arabic-font'>هٰذَا المَرْحَضُ نَظِيْفٌ</span> adalah...",
+                options: ["Toilet itu kotor", "Toilet ini bersih", "Toilet ini baru", "Toilet itu besar"],
+                correct: 1,
+                explanation: "<span class='arabic-font'>هٰذَا</span> = ini, <span class='arabic-font'>المَرْحَضُ</span> = toilet, <span class='arabic-font'>نَظِيْفٌ</span> = bersih. Jadi: 'Toilet ini bersih'."
+            },
+            {
+                category: "Bab 2 - Struktur Kalimat",
+                question: "Manakah kalimat yang <strong>SALAH</strong> secara tata bahasa?",
+                options: [
+                    {text: "<span class='arabic-font'>هٰذَا الفَصْلُ وَاسِعٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذِهِ الحَدِيْقَةُ جَمِيْلَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>هٰذَا المَكْتَبَةُ كَبِيْرَةٌ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>تِلْكَ المَكْتَبَةُ كَبِيْرَةٌ</span>", arabic: true}
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>هٰذَا المَكْتَبَةُ كَبِيْرَةٌ</span> <strong>SALAH</strong> karena <span class='arabic-font'>المَكْتَبَةُ</span> adalah muannats, harus menggunakan <span class='arabic-font'>هٰذِهِ</span> bukan <span class='arabic-font'>هٰذَا</span>."
+            },
+            {
+                category: "Bab 2 - Kata Tanya",
+                question: "Kata tanya yang tepat untuk menanyakan 'di mana' adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>مِنْ أَيْنَ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>أَيْنَ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>كَيْفَ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>مَا</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>أَيْنَ</span> (Ayna) artinya <strong>di mana</strong>. <span class='arabic-font'>مِنْ أَيْنَ</span> = dari mana, <span class='arabic-font'>إِلَى أَيْنَ</span> = ke mana."
+            },
+            {
+                category: "Bab 2 - Analisis",
+                question: "Dalam kalimat <span class='arabic-font'>المَلْعَبُ بَيْنَ المَسْجِدِ وَالمَعْمَلِ</span>, yang dimaksud adalah...",
+                options: [
+                    "Lapangan di depan masjid dan lab",
+                    "Lapangan di belakang masjid dan lab",
+                    "Lapangan di antara masjid dan lab",
+                    "Lapangan di dalam masjid dan lab"
+                ],
+                correct: 2,
+                explanation: "<span class='arabic-font'>بَيْنَ...وَ...</span> artinya <strong>di antara...dan...</strong>. Jadi kalimatnya berarti: 'Lapangan itu di antara masjid dan laboratorium'."
+            },
+            {
+                category: "Bab 2 - Terjemahan",
+                question: "Terjemahan yang tepat untuk 'Perpustakaan ada di lantai satu' adalah...",
+                options: [
+                    {text: "<span class='arabic-font'>المَكْتَبَةُ فِي الطَّابِقِ الأَرْضِيِّ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَكْتَبَةُ فِي الطَّابِقِ الأَوَّلِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَكْتَبَةُ أَمَامَ المَسْجِدِ</span>", arabic: true},
+                    {text: "<span class='arabic-font'>المَكْتَبَةُ خَلْفَ الفَصْلِ</span>", arabic: true}
+                ],
+                correct: 1,
+                explanation: "<span class='arabic-font'>فِي الطَّابِقِ الأَوَّلِ</span> artinya <strong>di lantai satu</strong>. Perhatikan kasrah pada <span class='arabic-font'>الطَّابِقِ</span> dan <span class='arabic-font'>الأَوَّلِ</span> setelah dzaraf makan."
+            }
+        ];
+
+        // ============= STATE MANAGEMENT =============
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let timeLeft = 60 * 60; // 60 menit dalam detik
+        let startTime = null;
+        let studentName = '';
+        let studentClass = '';
+
+        // ============= START EXAM =============
+        function startExam() {
+            studentName = document.getElementById('studentName').value.trim();
+            studentClass = document.getElementById('studentClass').value.trim();
+
+            if (!studentName || !studentClass) {
+                alert('Mohon isi nama lengkap dan kelas terlebih dahulu!');
+                return;
+            }
+
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('examInterface').classList.add('active');
+            document.getElementById('studentInfo').textContent = `Nama: ${studentName} | Kelas: ${studentClass}`;
+
+            startTime = new Date();
+            renderQuestion();
+            renderNavigator();
+            startTimer();
+        }
+
+        // ============= TIMER =============
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('⏰ Waktu habis! Jawaban Anda akan otomatis dikumpulkan.');
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+
+            const timerBox = document.getElementById('timerBox');
+            timerBox.classList.remove('warning', 'danger');
+            if (timeLeft <= 300) timerBox.classList.add('danger'); // < 5 menit
+            else if (timeLeft <= 600) timerBox.classList.add('warning'); // < 10 menit
+        }
+
+        // ============= RENDER QUESTION =============
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('qBadge').textContent = `Soal ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('qCategory').textContent = q.category;
+            document.getElementById('qText').innerHTML = q.question;
+
+            const optionsContainer = document.getElementById('qOptions');
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const optText = typeof opt === 'object' ? opt.text : opt;
+                const isSelected = userAnswers[currentQuestion] === idx;
+                const div = document.createElement('div');
+                div.className = 'option' + (isSelected ? ' selected' : '');
+                div.onclick = () => selectOption(idx);
+                div.innerHTML = `
+                    <span class="option-letter">${letters[idx]}</span>
+                    <span>${optText}</span>
+                `;
+                optionsContainer.appendChild(div);
+            });
+
+            // Navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = currentQuestion === questions.length - 1;
+
+            renderNavigator();
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentQuestion] = idx;
+            renderQuestion();
+        }
+
+        // ============= NAVIGATOR =============
+        function renderNavigator() {
+            const grid = document.getElementById('navGrid');
+            grid.innerHTML = '';
+            questions.forEach((_, idx) => {
+                const div = document.createElement('div');
+                div.className = 'nav-num';
+                if (idx === currentQuestion) div.classList.add('current');
+                else if (userAnswers[idx] !== null) div.classList.add('answered');
+                div.textContent = idx + 1;
+                div.onclick = () => {
+                    currentQuestion = idx;
+                    renderQuestion();
+                };
+                grid.appendChild(div);
+            });
+
+            const answered = userAnswers.filter(a => a !== null).length;
+            document.getElementById('answeredCount').textContent = answered;
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            }
+        }
+
+        // ============= SUBMIT =============
+        function confirmSubmit() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            document.getElementById('unansweredWarning').textContent = unanswered;
+            
+            if (unanswered === 0) {
+                document.getElementById('modalWarning').style.display = 'none';
+            } else {
+                document.getElementById('modalWarning').style.display = 'block';
+            }
+            
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        function submitExam() {
+            closeModal();
+            clearInterval(timerInterval);
+
+            let correct = 0, wrong = 0, unanswered = 0;
+            const reviewList = [];
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                let status, statusClass;
+                
+                if (userAns === null) {
+                    unanswered++;
+                    status = 'Tidak Dijawab';
+                    statusClass = 'unanswered';
+                } else if (userAns === q.correct) {
+                    correct++;
+                    status = 'Benar';
+                    statusClass = 'correct';
+                } else {
+                    wrong++;
+                    status = 'Salah';
+                    statusClass = 'wrong';
+                }
+
+                const letters = ['A', 'B', 'C', 'D'];
+                const correctText = typeof q.options[q.correct] === 'object' 
+                    ? q.options[q.correct].text 
+                    : q.options[q.correct];
+                const userText = userAns !== null 
+                    ? (typeof q.options[userAns] === 'object' ? q.options[userAns].text : q.options[userAns])
+                    : '-';
+
+                reviewList.push(`
+                    <div class="review-item ${statusClass}">
+                        <div class="review-header">
+                            <span class="q-num">Soal ${idx + 1} — ${q.category}</span>
+                            <span class="status">${status}</span>
+                        </div>
+                        <div class="q-text">${q.question}</div>
+                        <div class="answer-info">
+                            <div><strong>Jawaban Anda:</strong> ${letters[userAns] || '-'}. ${userText}</div>
+                            ${statusClass !== 'correct' ? `<div><strong>Jawaban Benar:</strong> ${letters[q.correct]}. ${correctText}</div>` : ''}
+                        </div>
+                        <div class="explanation"><strong>💡 Pembahasan:</strong> ${q.explanation}</div>
+                    </div>
+                `);
+            });
+
+            const score = Math.round((correct / questions.length) * 100);
+            const timeUsed = Math.floor((new Date() - startTime) / 1000);
+            const minutesUsed = Math.floor(timeUsed / 60);
+            const secondsUsed = timeUsed % 60;
+
+            // Set result
+            document.getElementById('resultScore').textContent = score;
+            document.getElementById('statCorrect').textContent = correct;
+            document.getElementById('statWrong').textContent = wrong;
+            document.getElementById('statUnanswered').textContent = unanswered;
+            document.getElementById('statTime').textContent = 
+                `${String(minutesUsed).padStart(2, '0')}:${String(secondsUsed).padStart(2, '0')}`;
+            document.getElementById('reviewList').innerHTML = reviewList.join('');
+
+            // Predikat
+            let icon, title, subtitle, predikat;
+            if (score >= 90) {
+                icon = '🏆'; title = 'Mumtaz! Istimewa!';
+                subtitle = `Luar biasa, ${studentName}! Anda menguasai materi dengan sangat baik.`;
+                predikat = 'Mumtaz (Istimewa)';
+            } else if (score >= 80) {
+                icon = '🎉'; title = 'Jayyid Jiddan!';
+                subtitle = `Sangat baik, ${studentName}! Terus pertahankan prestasimu.`;
+                predikat = 'Jayyid Jiddan (Sangat Baik)';
+            } else if (score >= 70) {
+                icon = '👍'; title = 'Jayyid!';
+                subtitle = `Bagus, ${studentName}! Anda telah lulus passing grade.`;
+                predikat = 'Jayyid (Baik) - LULUS';
+            } else if (score >= 60) {
+                icon = '💪'; title = 'Maqbul - Perlu Perbaikan';
+                subtitle = `${studentName}, pelajari kembali materi Bab 1 & 2 untuk hasil yang lebih baik.`;
+                predikat = 'Maqbul (Cukup)';
+            } else {
+                icon = '📚'; title = 'Tetap Semangat!';
+                subtitle = `${studentName}, ayo pelajari kembali materi dan coba remedial.`;
+                predikat = 'Rayyib (Perlu Remedial)';
+            }
+
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultSubtitle').textContent = subtitle;
+            document.getElementById('resultPredikat').textContent = predikat;
+
+            // Show result screen
+            document.getElementById('examInterface').classList.remove('active');
+            document.getElementById('resultScreen').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>
